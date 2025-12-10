@@ -3,6 +3,7 @@ Repository pattern for users table
 Example of how to structure database operations cleanly
 """
 from app.db import execute_query, execute_single, execute_insert
+from werkzeug.security import generate_password_hash
 
 class UserRepository:
     """User data access layer"""
@@ -22,16 +23,24 @@ class UserRepository:
         return execute_single(sql, (user_id,))
     
     @staticmethod
+    def find_by_username(username):
+        """Get user by username"""
+        sql = f"SELECT * FROM {UserRepository.TABLE} WHERE username = %s"
+        return execute_single(sql, (username,))
+
+    @staticmethod
     def find_by_email(email):
         """Get user by email"""
         sql = f"SELECT * FROM {UserRepository.TABLE} WHERE email = %s"
         return execute_single(sql, (email,))
     
     @staticmethod
-    def create(name, email):
+    def create(name, email, password):
         """Create a new user"""
-        sql = f"INSERT INTO {UserRepository.TABLE} (name, email) VALUES (%s, %s)"
-        user_id = execute_insert(sql, (name, email))
+        # hash the password 
+        password_hash = generate_password_hash(password)
+        sql = f"INSERT INTO {UserRepository.TABLE} (username, email, password_hash) VALUES (%s, %s, %s)"
+        user_id = execute_insert(sql, (name, email, password_hash))
         return UserRepository.find_by_id(user_id)
     
     @staticmethod
