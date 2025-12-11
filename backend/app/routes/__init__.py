@@ -1,3 +1,4 @@
+from app.routes import auth_controller
 from flask import Blueprint
 
 # Health check blueprint
@@ -13,9 +14,9 @@ def health():
 api_bp = Blueprint('api', __name__)
 
 # Import route modules
-from app.routes import users, auth
+from app.routes import users
 
 
 # Register sub-blueprints under /api
 api_bp.register_blueprint(users.users_bp)
-api_bp.register_blueprint(auth.auth_bp)
+api_bp.register_blueprint(auth_controller.auth_bp)
