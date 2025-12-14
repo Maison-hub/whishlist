@@ -5,6 +5,7 @@ import PrimeVue from 'primevue/config'
 import Button from "primevue/button"
 import Aura from '@primeuix/themes/aura'
 import {ColorPicker} from "primevue";
+import router from "./router";
 
 const app = createApp(App)
 app.use(PrimeVue, {
@@ -12,6 +13,7 @@ app.use(PrimeVue, {
         preset: Aura
     }
 });
+app.use(router)
 app.mount('#app')
 app.component('Button', Button);
 app.component('ColorPicker', ColorPicker);
