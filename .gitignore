@@ -1,2 +1,5 @@
 .idea
 .vscode
+/db
+__pycache__/
+*.py[cod]
