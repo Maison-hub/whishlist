@@ -2,6 +2,7 @@ from flask import Flask, jsonify
 from flask_jwt_extended import JWTManager
 from werkzeug.exceptions import HTTPException
 from config import config
+from flask_cors import CORS
 
 jwt = JWTManager()
 
@@ -35,6 +36,7 @@ def _register_error_handlers(app):
 def create_app(config_name='development'):
     """Application factory"""
     app = Flask(__name__)
+    CORS(app, resources={r"/*": {"origins": "*"}})
     
     # Load configuration
     app.config.from_object(config.get(config_name, config['default']))
@@ -51,8 +53,11 @@ def create_app(config_name='development'):
     
     # Register blueprints
     from app.routes import health_bp, api_bp
+    from app.routes.auth_controller import auth_bp
+
     app.register_blueprint(health_bp)
     app.register_blueprint(api_bp, url_prefix='/api')
+    app.register_blueprint(auth_bp, url_prefix='/auth')
     
     _register_error_handlers(app)
 
