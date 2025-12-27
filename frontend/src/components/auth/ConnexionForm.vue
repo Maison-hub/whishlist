@@ -30,22 +30,22 @@ const connexion = async () => {
 </script>
 
 <template>
-  <div class="max-w-sm mx-auto p-8 bg-white rounded-xl shadow-lg space-y-6">
-    <h2 class="text-3xl font-semibold text-center text-blue-800">Connexion</h2>
+  <div class="p-6 bg-white rounded-xl shadow-lg space-y-6">
+  <h2 class="text-3xl font-semibold text-center text-blue-800">Connexion</h2>
     <div class="space-y-4">
-      <div>
         <InputText
             v-model="username"
             placeholder="Email"
+            class="w-full"
         />
-      </div>
-      <div>
+
         <Password
             v-model="password"
             placeholder="Mot de passe"
             :feedback="false"
+            class="w-full"
+            inputClass="w-full"
         />
-      </div>
     </div>
     <div>
       <Button

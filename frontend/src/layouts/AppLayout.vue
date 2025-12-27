@@ -1,11 +1,14 @@
 <template>
-  <div class="min-h-screen bg-black-100">
+  <div class="min-h-screen bg-gray-700 flex flex-col">
     <AppNavbar />
-    <main class="p-6">
-      <slot />
+    <main class="flex-1 flex justify-center px-4 py-10">
+      <div class="w-3xl">
+        <slot />
+      </div>
     </main>
   </div>
 </template>
+
 <script setup lang="ts">
 import AppNavbar from "../components/ui/AppNavbar.vue";
 </script>

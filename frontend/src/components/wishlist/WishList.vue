@@ -1,8 +1,5 @@
 <template>
-  <div class="max-w-2xl mx-auto p-6 space-y-6">
-    <h1 class="text-4xl font-bold text-center mb-6">
-      🎄 Wishlist 🎁
-    </h1>
+  <div class="p-6 space-y-6">
 
     <div class="flex gap-2">
       <InputText v-model="newItem" placeholder="Ajouter un wish..." class="flex-1" />

@@ -49,8 +49,8 @@ async function logout() {
 
 <template>
   <Button @click="navigateConnexionPage">Connexion</Button>
-  <Button @click="logout">Déconnexion</Button>
   <Button @click="navigateInscriptionPage">Inscription</Button>
+  <Button @click="navigateWishListPage">WishList</Button>
   <RouterView />
 </template>
 
