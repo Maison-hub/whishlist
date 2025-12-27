@@ -36,10 +36,20 @@ def _register_error_handlers(app):
 def create_app(config_name='development'):
     """Application factory"""
     app = Flask(__name__)
-    CORS(app, resources={r"/*": {"origins": "*"}})
+    CORS(app,
+        supports_credentials=True,
+        resources={r"/*": {"origins": "http://localhost:5173"}}
+    )
     
     # Load configuration
     app.config.from_object(config.get(config_name, config['default']))
+
+    # JWT configuration
+    app.config["JWT_TOKEN_LOCATION"] = ["cookies"]
+    app.config["JWT_ACCESS_COOKIE_NAME"] = "access_token_cookie"
+    app.config["JWT_COOKIE_SECURE"] = False  # True si HTTPS
+    app.config["JWT_COOKIE_HTTPONLY"] = True
+    app.config["JWT_COOKIE_SAMESITE"] = "Lax"
 
     jwt.init_app(app)
 

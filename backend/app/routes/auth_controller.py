@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
+from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity, set_access_cookies, unset_jwt_cookies
 from app.db.user_service import UserService
 from werkzeug.security import check_password_hash
 
@@ -25,13 +25,15 @@ def register():
     if existing:
         return jsonify({"msg": "username already exists"}), 409
 
-    user_id = UserService.create(username, email, password)
-    access_token = create_access_token(identity=str(user_id['id']))
+    user = UserService.create(username, email, password)
+
     return jsonify({
-        "id": user_id,
-        "username": username,
-        "email": email,
-        "access_token": access_token
+        "msg": "user created",
+        "user": {
+            "id": user['id'],
+            "username": username,
+            "email": email
+        }
     }), 201
 
 @auth_bp.route('/login', methods=['POST'])
@@ -47,7 +49,23 @@ def login():
         return jsonify({"msg": "bad credentials"}), 401
 
     access_token = create_access_token(identity=str(user['id']))
-    return jsonify({"access_token": access_token, "user": {"id": user['id'], "username": user['username'], "email": user.get('email')}}), 200
+    response = jsonify({
+        "msg": "login successful",
+        "user": {
+            "id": user['id'],
+            "username": user['username'],
+            "email": user.get('email')
+        }
+    })
+    set_access_cookies(response, access_token)
+
+    return response, 200
+
+@auth_bp.route('/logout', methods=['POST'])
+def logout():
+    response = jsonify({"msg": "logout successful"})
+    unset_jwt_cookies(response)
+    return response
 
 @auth_bp.route('/me', methods=['GET'])
 @jwt_required()
