@@ -48,7 +48,7 @@ const register = async () => {
 </script>
 
 <template>
-  <div class="p-8 bg-white rounded-xl shadow-lg space-y-6 w-150">
+  <div class="p-8 bg-white rounded-xl shadow-lg space-y-6 max-w-sm mx-auto">
     <h2 class="text-3xl font-semibold text-center text-blue-800">Créer un compte</h2>
     <div class="space-y-4">
       <div>

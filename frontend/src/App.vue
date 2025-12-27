@@ -1,5 +1,5 @@
 <script setup>
-import WishList from "./components/WishList.vue";
+import WishList from "./components/wishlist/WishList.vue";
 import {useRouter} from "vue-router";
 import {useRoute} from "vue-router";
 import axios from "axios";
