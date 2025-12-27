@@ -48,11 +48,47 @@ const register = async () => {
 </script>
 
 <template>
-  <div class="max-w-md mx-auto p-6 bg-white rounded-2xl shadow space-y-4">
-    <h2 class="text-2xl font-bold text-center">Inscription</h2>
-    <InputText v-model="email" placeholder="Email" class="w-full" />
-    <Password v-model="password" placeholder="Mot de passe" :feedback="false" class="w-full" />
-    <Password v-model="confirm" placeholder="Confirmer le mot de passe" :feedback="false" class="w-full" />
-    <Button label="Créer un compte" class="w-full"/>
+  <div class="p-8 bg-white rounded-xl shadow-lg space-y-6 w-150">
+    <h2 class="text-3xl font-semibold text-center text-blue-800">Créer un compte</h2>
+    <div class="space-y-4">
+      <div>
+        <InputText
+
+            v-model="email"
+            placeholder="Email"
+        />
+      </div>
+
+      <div>
+        <Password
+            v-model="password"
+            placeholder="Mot de passe"
+            :feedback="false"
+
+        />
+      </div>
+
+      <div>
+        <Password
+            v-model="confirm"
+            placeholder="Confirmer le mot de passe"
+            :feedback="false"
+        />
+      </div>
+    </div>
+
+    <div>
+      <Button
+          label="S'inscrire"
+          class=" bg-blue-800 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300"
+          @click="register()"
+      />
+    </div>
+
+    <div class="text-center text-sm text-gray-600">
+      <p>Déjà un compte ?
+        <router-link to="/login" class="text-blue-600 hover:underline">Se connecter</router-link>
+      </p>
+    </div>
   </div>
 </template>

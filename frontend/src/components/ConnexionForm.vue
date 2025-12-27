@@ -4,8 +4,6 @@ import { ref } from 'vue'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Button from 'primevue/button'
-import axios from 'axios'
-import { useRouter } from 'vue-router'
 
 const router = useRouter()
 const username = ref('')
@@ -17,7 +15,7 @@ const connexion = async () => {
       username: username.value,
       password: password.value
     }, { withCredentials: true })
-    
+
     console.log("Connecté !", res.data)
 
     alert("Vous êtes connecté avec succès !")
@@ -28,16 +26,41 @@ const connexion = async () => {
     alert(err.response?.data?.msg || "Erreur inconnue")
   }
 }
+
 </script>
 
 <template>
-    <div class="max-w-md mx-auto p-6 bg-white rounded-2xl shadow space-y-4">
-      <h2 class="text-2xl font-bold text-center">Connexion</h2>
-      <InputText v-model="username" placeholder="Nom d'utilisateur" class="w-full" />
-      <Password v-model="password" placeholder="Mot de passe" :feedback="false" class="w-full" />
-      <Button label="Se connecter" class="w-full" @click="connexion"/>
+  <div class="max-w-sm mx-auto p-8 bg-white rounded-xl shadow-lg space-y-6">
+    <h2 class="text-3xl font-semibold text-center text-blue-800">Connexion</h2>
+    <div class="space-y-4">
+      <div>
+        <InputText
+            v-model="username"
+            placeholder="Email"
+        />
+      </div>
+      <div>
+        <Password
+            v-model="password"
+            placeholder="Mot de passe"
+            :feedback="false"
+        />
+      </div>
+    </div>
+    <div>
+      <Button
+          label="Se connecter"
+          class="w-full bg-blue-800 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300"
+          @click="connexion"
+      />
+    </div>
+    <div class="text-center text-sm text-gray-600">
+      <p>Pas encore de compte ?
+        <router-link to="/register" class="text-blue-600 hover:underline">S'inscrire</router-link>
+      </p>
     </div>
 
+  </div>
 </template>
 
 <style scoped>
