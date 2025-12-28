@@ -32,12 +32,15 @@ const connexion = async () => {
 <template>
   <div class="p-6 bg-white rounded-xl shadow-lg space-y-6">
   <h2 class="text-3xl font-semibold text-center text-blue-800">Connexion</h2>
-    <div class="space-y-4">
+    <div>
         <InputText
             v-model="username"
             placeholder="Email"
             class="w-full"
         />
+      <Message v-show="!email" severity="error" variant="simple" size="small" class="p-1.5">Username is required</Message>
+    </div>
+    <div>
 
         <Password
             v-model="password"
@@ -46,6 +49,7 @@ const connexion = async () => {
             class="w-full"
             inputClass="w-full"
         />
+      <Message v-show="!password" severity="error" variant="simple" size="small" class="p-1.5">Password is required</Message>
     </div>
     <div>
       <Button

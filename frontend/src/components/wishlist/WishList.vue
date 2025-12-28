@@ -34,7 +34,15 @@
           :key="index"
           :wish="wish"
           @toggle="wish.done = !wish.done"
-          @remove="wishes.splice(index, 1)"
+          @remove="() => {
+            wishes.splice(index, 1)
+            toast.add({
+              severity: 'info',
+              summary: 'Supprimée',
+              detail: 'La wish a été supprimée',
+              life: 2000
+            })
+          }"
           @edit="updateWish(wish)"/>
       <Dialog v-model:visible="showEditDialog" header="Éditer la wish">
         <div class="space-y-4">
@@ -57,17 +65,36 @@ import InputText from "primevue/inputtext"
 import Button from "primevue/button"
 import { Wish } from "../../types/wish.ts"
 import WishCard from "./WishCard.vue";
+import {useToast} from "primevue";
+
 const newItem = ref<string>("")
 const wishes = ref<Wish[]>([])
 const wishBeingEdited = ref<Wish>()
 const showEditDialog = ref(false)
 const filterStatus = ref<'all' | 'done' | 'notDone'>('all')
 const sortBy = ref<'date' | 'alphabet'>('date')
-
+const toast = useToast()
 
 const addItem = () => {
-  if (!newItem.value.trim()) return
+  if (!newItem.value.trim()) {
+    toast.add({
+      severity: 'warn',
+      summary: 'Champ vide',
+      detail: 'Le texte de la wish est obligatoire',
+      life: 3000
+    })
+    return
+  }
+
   wishes.value.push({ text: newItem.value, done: false })
+  newItem.value = ''
+
+  toast.add({
+    severity: 'success',
+    summary: 'Ajoutée',
+    detail: 'La wish a été ajoutée',
+    life: 2000
+  })
 }
 
 
@@ -94,6 +121,13 @@ function saveEdit() {
     wishes.value[index] = wishBeingEdited.value
   }
   showEditDialog.value = false
+  toast.add({
+    severity: 'success',
+    summary: 'Mise à jour',
+    detail: 'La wish a été modifiée',
+    life: 2000
+  })
+
 }
 
 </script>
