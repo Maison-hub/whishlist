@@ -16,12 +16,35 @@
       <p class="text-sm">Ajoute ton premier cadeau ✨</p>
     </div>
     <div v-else class="space-y-3">
+      <div class="flex gap-4 mb-4">
+        <Dropdown v-model="filterStatus" :options="[
+          { label: 'Tous', value: 'all' },
+          { label: 'Faits', value: 'done' },
+          { label: 'Non faits', value: 'notDone' }
+        ]" placeholder="Filtrer" />
+
+              <Dropdown v-model="sortBy" :options="[
+          { label: 'Date ajout', value: 'date' },
+          { label: 'Alphabetique', value: 'alphabet' }
+        ]" placeholder="Trier" />
+      </div>
+
       <WishCard
           v-for="(wish, index) in wishes"
           :key="index"
           :wish="wish"
           @toggle="wish.done = !wish.done"
-          @remove="wishes.splice(index, 1)"/>
+          @remove="wishes.splice(index, 1)"
+          @edit="updateWish(wish)"/>
+      <Dialog v-model:visible="showEditDialog" header="Éditer la wish">
+        <div class="space-y-4">
+          <InputText v-model="wishBeingEdited!.text" placeholder="Titre" class="w-full"/>
+        </div>
+        <template #footer>
+          <Button label="Annuler" icon="pi pi-times" class="p-button-text" @click="showEditDialog=false"/>
+          <Button label="Enregistrer" icon="pi pi-check" @click="saveEdit"/>
+        </template>
+      </Dialog>
 
     </div>
   </div>
@@ -29,20 +52,48 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue"
+import {computed, ref} from "vue"
 import InputText from "primevue/inputtext"
 import Button from "primevue/button"
 import { Wish } from "../../types/wish.ts"
 import WishCard from "./WishCard.vue";
 const newItem = ref<string>("")
 const wishes = ref<Wish[]>([])
+const wishBeingEdited = ref<Wish>()
+const showEditDialog = ref(false)
+const filterStatus = ref<'all' | 'done' | 'notDone'>('all')
+const sortBy = ref<'date' | 'alphabet'>('date')
+
 
 const addItem = () => {
   if (!newItem.value.trim()) return
   wishes.value.push({ text: newItem.value, done: false })
 }
 
-const removeItem = (index) => {
-  wishes.value.splice(index, 1)
+
+const filteredWishes = computed(() => {
+  let list = [...wishes.value]
+
+  if (filterStatus.value === 'done') list = list.filter(w => w.done)
+  else if (filterStatus.value === 'notDone') list = list.filter(w => !w.done)
+
+  if (sortBy.value === 'alphabet') {
+    list.sort((a, b) => a.text.localeCompare(b.text))
+  }
+
+  return list
+})
+function updateWish(wish: Wish) {
+  wishBeingEdited.value = {...wish}
+  showEditDialog.value = true
 }
+
+function saveEdit() {
+  const index = wishes.value.findIndex(w => w === wishes.value.find(wish => wish === wishBeingEdited.value) || -1)
+  if (index !== -1) {
+    wishes.value[index] = wishBeingEdited.value
+  }
+  showEditDialog.value = false
+}
+
 </script>

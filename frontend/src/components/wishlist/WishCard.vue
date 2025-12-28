@@ -9,6 +9,7 @@ const props = defineProps<Props>()
 const emits = defineEmits<{
   (e: 'toggle'): void
   (e: 'remove'): void
+  (e: 'edit',wish:Wish): void
 }>()
 </script>
 
@@ -26,6 +27,12 @@ const emits = defineEmits<{
       >
         {{ props.wish.text }}
       </span>
+    <Button
+      icon="pi pi-pencil"
+      severity="warning"
+      rounded
+      class="bg-blue-500 text-white hover:bg-blue-700 focus:outline-none"
+      @click="emits('edit',props.wish)"></Button>
     <Button
         icon="pi pi-trash"
         severity="danger"
