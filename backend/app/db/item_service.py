@@ -12,14 +12,14 @@ class ItemService:
     @staticmethod
     def add(name, price, list_id, picture):
         """Ajoute un item à une liste"""
-        sql = f"INSERT INTO {ItemService.TABLE} (name, price, list_id) VALUES (%s, %s, %s)"
+        sql = f"INSERT INTO {ItemService.TABLE} (name, price, list_id, picture) VALUES (%s, %s, %s, %s)"
         item_id = execute_insert(sql, (name, price, list_id, picture))
         sql_select = f"SELECT * FROM {ItemService.TABLE} WHERE id = %s"
         return execute_single(sql_select, (item_id,))
 
     @staticmethod
-    def update(item_id, name=None, price=None):
-        """Modifie un item (nom ou prix)"""
+    def update(item_id, name=None, price=None, picture=None):
+        """Modifie un item (nom, prix ou image)"""
         updates = []
         params = []
         if name:
@@ -28,8 +28,12 @@ class ItemService:
         if price is not None:
             updates.append("price = %s")
             params.append(price)
+        if picture:
+            updates.append("name = %s")
+            params.append(picture)
         
-        if not updates: return
+        if not updates: 
+            return
         
         params.append(item_id)
         sql = f"UPDATE {ItemService.TABLE} SET {', '.join(updates)} WHERE id = %s"
