@@ -10,10 +10,10 @@ class ItemService:
         return execute_query(sql, (list_id,), fetch=True) or []
 
     @staticmethod
-    def add(name, price, list_id):
+    def add(name, price, list_id, picture):
         """Ajoute un item à une liste"""
         sql = f"INSERT INTO {ItemService.TABLE} (name, price, list_id) VALUES (%s, %s, %s)"
-        item_id = execute_insert(sql, (name, price, list_id))
+        item_id = execute_insert(sql, (name, price, list_id, picture))
         sql_select = f"SELECT * FROM {ItemService.TABLE} WHERE id = %s"
         return execute_single(sql_select, (item_id,))
 
