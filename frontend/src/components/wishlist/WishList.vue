@@ -2,6 +2,14 @@
   <div class="p-6 space-y-6">
 
     <div class="flex gap-2">
+      <div class="flex justify-end">
+        <Button
+            label="Exporter en PDF"
+            icon="pi pi-file-pdf"
+            severity="danger"
+            @click="exportPdf"
+        />
+      </div>
       <InputText v-model="newItem" placeholder="Ajouter un wish..." class="flex-1" />
       <Button
           icon="pi pi-plus"
@@ -128,6 +136,46 @@ function saveEdit() {
     life: 2000
   })
 
+}
+
+const exportPdf = async () => {
+  try {
+    const response = await fetch('/api/wishes/export/pdf', {
+      method: 'GET',
+      // headers: { Authorization: `Bearer ${token}` } // plus tard
+    })
+
+    if (!response.ok) {
+      throw new Error('Erreur lors de l’export')
+    }
+
+
+    const blob = await response.blob()
+    const url = window.URL.createObjectURL(blob)
+
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'wishlist.pdf'
+    document.body.appendChild(a)
+    a.click()
+
+    document.body.removeChild(a)
+    window.URL.revokeObjectURL(url)
+
+    toast.add({
+      severity: 'success',
+      summary: 'Export réussi',
+      detail: 'La wishlist a été exportée en PDF',
+      life: 3000
+    })
+  } catch (err) {
+    toast.add({
+      severity: 'error',
+      summary: 'Erreur',
+      detail: 'Impossible de générer le PDF',
+      life: 3000
+    })
+  }
 }
 
 </script>
