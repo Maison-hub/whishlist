@@ -4,6 +4,8 @@ import { ref } from 'vue'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Button from 'primevue/button'
+import axios from "axios";
+import {useRouter} from "vue-router";
 
 const router = useRouter()
 const username = ref('')
@@ -38,7 +40,7 @@ const connexion = async () => {
             placeholder="Email"
             class="w-full"
         />
-      <Message v-show="!email" severity="error" variant="simple" size="small" class="p-1.5">Username is required</Message>
+      <Message v-show="!username" severity="error" variant="simple" size="small" class="p-1.5">Username is required</Message>
     </div>
     <div>
 
