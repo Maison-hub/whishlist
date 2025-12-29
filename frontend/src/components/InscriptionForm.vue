@@ -1,4 +1,4 @@
-<script setup>
+<script lang="ts" setup>
 
 import { ref } from 'vue'
 import InputText from "primevue/inputtext"
@@ -50,10 +50,9 @@ const register = async () => {
 <template>
   <div class="max-w-md mx-auto p-6 bg-white rounded-2xl shadow space-y-4">
     <h2 class="text-2xl font-bold text-center">Inscription</h2>
-    <InputText v-model="username" placeholder="Nom d'utilisateur" class="w-full"/>
     <InputText v-model="email" placeholder="Email" class="w-full" />
     <Password v-model="password" placeholder="Mot de passe" :feedback="false" class="w-full" />
     <Password v-model="confirm" placeholder="Confirmer le mot de passe" :feedback="false" class="w-full" />
-    <Button label="Créer un compte" class="w-full" @click="register"/>
+    <Button label="Créer un compte" class="w-full"/>
   </div>
 </template>

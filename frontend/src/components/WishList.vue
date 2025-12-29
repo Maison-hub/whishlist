@@ -16,46 +16,18 @@
       Pas encore de wish
       <div class="mt-2">Ajoute des KDO</div>
     </div>
-
-    <ul v-else class="space-y-3">
-      <li
-          v-for="(wish, index) in wishes"
-          :key="index"
-          class="p-4 rounded-xl shadow bg-white flex justify-between items-center"
-      >
-        <div class="flex items-center gap-4">
-          <Checkbox v-model="wish.done" binary />
-          <span
-              :class="[
-              wish.done
-                ? 'line-through opacity-50'
-                : 'font-medium text-gray-800'
-            ]"
-          >
-            {{ wish.text }}
-          </span>
-        </div>
-
-        <Button
-            icon="pi pi-trash"
-            severity="danger"
-            rounded
-            text
-            @click="removeItem(index)"
-        />
-      </li>
-    </ul>
+    <WishCard :wish="wish" v-else v-for="wish in wishes"/>
   </div>
 </template>
 
-<script setup>
+<script lang="ts" setup>
 import { ref } from "vue"
 import InputText from "primevue/inputtext"
 import Button from "primevue/button"
-import Checkbox from "primevue/checkbox"
-
-const newItem = ref("")
-const wishes = ref([])
+import { Wish } from "../types/types"
+import WishCard from "./WishCard.vue";
+const newItem = ref<Partial<Wish>>("")
+const wishes = ref<Wish[]>([])
 
 const addItem = () => {
   if (!newItem.value.trim()) return
