@@ -1,15 +1,35 @@
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import Rating from 'primevue/rating';
+import { createSnow, showSnow, destroySnow } from '../utils/pure-snow.js';
 
-const value = 5;
+const value = ref(5)
+
+onMounted(() => {
+  // exécuter seulement côté client
+  if (typeof window !== 'undefined') {
+    createSnow()      // génère les flakes / CSS
+    showSnow(true)    // affiche
+  }
+})
+
+onBeforeUnmount(() => {
+    if (typeof window !== 'undefined') {
+        showSnow(false)
+        destroySnow()
+    }
+})
+
 </script>
 
 <template>
+    <div class="h-screen w-screen absolute" id="snow"></div>
     <div class="w-full flex items-center justify-center p-2">
-        Cristmas special offer 50% off on all premium plans! Use code
-        <div class="ml-2 font-bold underline">XMAS50</div>
+        <div class="bg-linear-to-b from-transparent to-primary-500/20 border border-primary-500 rounded-full py-1 px-2">
+            🎄 Cristmas special offer 50% off on all premium plans! 🎁
+        </div>
     </div>
-    <div class="flex items-center justify-between h-[calc(100vh-64px)] text-white">
+    <div class="flex items-center justify-between h-[calc(100vh-120px)] text-white">
         <div class="flex-1 px-8 h-full flex flex-col justify-start pt-24">
             <h1 class="text-8xl! font-bold bg-linear-to-br text-white">
                 Make a 
