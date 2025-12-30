@@ -1,5 +1,5 @@
 <script setup>
-import WishList from "./components/WishList.vue";
+import WishList from "./components/wishlist/WishList.vue";
 import {useRouter} from "vue-router";
 import {useRoute} from "vue-router";
 import axios from "axios";
@@ -49,8 +49,8 @@ async function logout() {
 
 <template>
   <Button @click="navigateConnexionPage">Connexion</Button>
-  <Button @click="logout">Déconnexion</Button>
   <Button @click="navigateInscriptionPage">Inscription</Button>
+  <Button @click="navigateWishListPage">WishList</Button>
   <RouterView />
 </template>
 
