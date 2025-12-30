@@ -1,5 +1,6 @@
 <script setup>
 import WishList from "./components/WishList.vue";
+import NavBar from "./components/NavBar.vue";
 import {useRouter} from "vue-router";
 import {useRoute} from "vue-router";
 
@@ -16,8 +17,7 @@ function navigateInscriptionPage(){
 </script>
 
 <template>
-  <Button @click="navigateConnexionPage">Connexion</Button>
-  <Button @click="navigateInscriptionPage">Inscription</Button>
+  <NavBar />
   <RouterView />
 </template>
 

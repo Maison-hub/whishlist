@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import ConnexionForm from "../components/ConnexionForm.vue";
 import InscriptionForm from "../components/InscriptionForm.vue";
 import WishList from "../components/WishList.vue";
+import Index from "../pages/Index.vue";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -25,7 +26,7 @@ const router = createRouter({
         {
             path: '/wishlist',
             name: 'wishlist',
-            component: WishList,
+            component: Index,
             meta: { requiresAuth: true },
         },
     ]
