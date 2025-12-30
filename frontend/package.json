@@ -12,6 +12,7 @@
     "@primeuix/themes": "^2.0.1",
     "@tailwindcss/vite": "^4.1.17",
     "primeicons": "^7.0.0",
+    "axios": "^1.13.2",
     "primevue": "^4.5.0",
     "pure-snow.js": "^2.1.0",
     "tailwindcss": "^4.1.17",
