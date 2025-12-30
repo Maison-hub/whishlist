@@ -18,6 +18,7 @@
     <Button
         label="S'inscrire"
         class="w-full bg-blue-800 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300"
+        @click="register"
     />
 
     <div class="text-center text-sm text-gray-600">
@@ -33,10 +34,35 @@ import { ref } from 'vue'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Button from 'primevue/button'
+import axios from "axios";
+import {useRouter} from "vue-router";
 
+
+const router = useRouter()
 const email = ref('')
 const password = ref('')
 const confirm = ref('')
+
+
+const register = async () => {
+
+  try {
+    const res = await axios.post("http://localhost:5001/auth/register", {
+      username: email.value,
+      email: email.value,
+      password: password.value
+    })
+
+    console.log("Succèèèès :", res.data)
+
+    alert("Votre compte est créé !")
+
+    router.push('/login')
+  } catch (err) {
+    console.log("Erreur backend :", err.response?.data);
+    alert(err.response?.data?.msg || "Erreur inconnue")
+  }
+}
 </script>
 
 <style scoped>
