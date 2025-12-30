@@ -1,19 +1,8 @@
 <script setup>
-import WishList from "./components/wishlist/WishList.vue";
 import {useRouter} from "vue-router";
-import {useRoute} from "vue-router";
 import axios from "axios";
 
 const router = useRouter()
-const route = useRoute()
-
-function navigateConnexionPage(){
-  router.push('/login');
-}
-
-function navigateInscriptionPage(){
-  router.push('/register');
-}
 
 async function logout() {
   try {
@@ -48,9 +37,7 @@ async function logout() {
 </script>
 
 <template>
-  <Button @click="navigateConnexionPage">Connexion</Button>
-  <Button @click="navigateInscriptionPage">Inscription</Button>
-  <Button @click="navigateWishListPage">WishList</Button>
+  <Button @click="logout">Déconnexion</Button>
   <RouterView />
 </template>
 
