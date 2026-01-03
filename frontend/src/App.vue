@@ -1,5 +1,4 @@
 <script setup>
-import WishList from "./components/WishList.vue";
 import NavBar from "./components/NavBar.vue";
 import {useRouter} from "vue-router";
 import axios from "axios";
