@@ -14,7 +14,9 @@
     "primeicons": "^7.0.0",
     "axios": "^1.13.2",
     "primevue": "^4.5.0",
+    "pure-snow.js": "^2.1.0",
     "tailwindcss": "^4.1.17",
+    "tailwindcss-primeui": "^0.6.1",
     "vue": "^3.5.24",
     "vue-router": "^4.6.3"
   },

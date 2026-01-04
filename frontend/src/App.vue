@@ -1,4 +1,5 @@
 <script setup>
+import NavBar from "./components/NavBar.vue";
 import {useRouter} from "vue-router";
 import axios from "axios";
 
@@ -37,6 +38,7 @@ async function logout() {
 </script>
 
 <template>
+  <NavBar />
   <Button @click="logout">Déconnexion</Button>
   <RouterView />
 </template>
