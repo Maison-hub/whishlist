@@ -22,6 +22,20 @@ CREATE TABLE IF NOT EXISTS items (
     list_id CHAR(36) NOT NULL,
     price VARCHAR(255),
     picture VARCHAR(255),
+    is_booked BOOLEAN DEFAULT FALSE, -- Vérifie si le cadeau est pris ou non
+    booked_by_user_id INT DEFAULT NULL, -- Qui a pris le cadeau
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (list_id) REFERENCES lists(id) ON DELETE CASCADE
+    FOREIGN KEY (list_id) REFERENCES lists(id) ON DELETE CASCADE,
+    FOREIGN KEY (booked_by_user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS partage (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    list_id CHAR(36) NOT NULL, 
+    guest_id INT NOT NULL, -- L'ID de l'utilisateur invité
+    permission VARCHAR(20) DEFAULT 'view', -- User peut seulement lire 
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (list_id) REFERENCES lists(id) ON DELETE CASCADE, -- Si liste est supprimée alors les invitations seront supprimées
+    FOREIGN KEY (guest_id) REFERENCES users(id) ON DELETE CASCADE, -- Si user est supprimée alors les invitations seront supprimées
+    UNIQUE(list_id, guest_id) -- Évite d'inviter deux fois la même personne
 );
