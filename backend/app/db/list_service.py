@@ -1,4 +1,5 @@
 from app.db import execute_query, execute_single, execute_insert
+import uuid
 
 class ListService:
     """Lists data access layer"""
@@ -20,8 +21,17 @@ class ListService:
     @staticmethod
     def create(name, user_id):
         """Crée une nouvelle liste de souhaits"""
-        sql = f"INSERT INTO {ListService.TABLE} (name, user_id) VALUES (%s, %s)"
-        list_id = execute_insert(sql, (name, user_id))
+        list_id = str(uuid.uuid4())
+        sql = f"INSERT INTO {ListService.TABLE} (id, name, user_id) VALUES (%s, %s, %s)"
+        execute_query(sql, (list_id, name, user_id))
+        return ListService.find_by_id(list_id)
+
+    # update
+    @staticmethod
+    def update_list(user_id, list_id, title):
+        """Met à jour le titre d'une liste"""
+        sql = f"UPDATE {ListService.TABLE} SET name = %s WHERE id = %s AND user_id = %s"
+        execute_query(sql, (title, list_id, user_id))
         return ListService.find_by_id(list_id)
 
     @staticmethod

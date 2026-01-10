@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity, set_access_cookies, unset_jwt_cookies
+from flask_jwt_extended import create_access_token, create_refresh_token, jwt_required, get_jwt_identity, set_access_cookies, set_refresh_cookies, unset_jwt_cookies
 from app.db.user_service import UserService
 from werkzeug.security import check_password_hash
 
@@ -19,11 +19,11 @@ def register():
     email = data.get('email')
     password = data.get('password')
     if not username or not password:
-        return jsonify({"msg": "username and password required"}), 400
+        return jsonify({"msg": "Nom d'utilisateur et mot de passe requis"}), 400
 
     existing = UserService.find_by_username(username)
     if existing:
-        return jsonify({"msg": "username already exists"}), 409
+        return jsonify({"msg": "Un utilisateur utilise dejà ce nom"}), 409
 
     user = UserService.create(username, email, password)
 
@@ -42,13 +42,14 @@ def login():
     username = data.get('username')
     password = data.get('password')
     if not username or not password:
-        return jsonify({"msg": "username and password required"}), 400
+        return jsonify({"msg": "Nom d'utilisateur et mot de passe requis"}), 400
 
     user = UserService.find_by_username(username)
     if not user or not check_password_hash(user.get('password_hash'), password):
-        return jsonify({"msg": "bad credentials"}), 401
+        return jsonify({"msg": "Mauvais identifiants"}), 401
 
     access_token = create_access_token(identity=str(user['id']))
+    refresh_token = create_refresh_token(identity=str(user['id']))
     response = jsonify({
         "msg": "login successful",
         "user": {
@@ -58,12 +59,22 @@ def login():
         }
     })
     set_access_cookies(response, access_token)
+    set_refresh_cookies(response, refresh_token)
 
+    return response, 200
+
+@auth_bp.route('/refresh', methods=['POST'])
+@jwt_required(refresh=True)
+def refresh():
+    uid = get_jwt_identity()
+    new_access_token = create_access_token(identity=str(uid))
+    response = jsonify({"msg": "Token refreshed"})
+    set_access_cookies(response, new_access_token)
     return response, 200
 
 @auth_bp.route('/logout', methods=['POST'])
 def logout():
-    response = jsonify({"msg": "logout successful"})
+    response = jsonify({"msg": "Déconnecté avec succès"})
     unset_jwt_cookies(response)
     return response
 
@@ -74,4 +85,6 @@ def me():
     user = UserService.find_by_id(uid)
     if not user:
         return jsonify({"msg": "not found"}), 404
-    return jsonify(sanitize_user(user)), 200
+    return jsonify(
+        { "user":   sanitize_user(user)}
+    ), 200

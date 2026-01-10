@@ -10,16 +10,33 @@ class ItemService:
         return execute_query(sql, (list_id,), fetch=True) or []
 
     @staticmethod
-    def add(name, price, list_id, picture):
-        """Ajoute un item à une liste"""
-        sql = f"INSERT INTO {ItemService.TABLE} (name, price, list_id, picture) VALUES (%s, %s, %s, %s)"
-        item_id = execute_insert(sql, (name, price, list_id, picture))
+    def add(list_id, name, price=None, picture=None, description=None, is_done=False):
+        """Ajoute un item à une liste (seul name est obligatoire)"""
+        fields = ['list_id', 'name']
+        values = [list_id, name]
+        
+        if price is not None:
+            fields.append('price')
+            values.append(price)
+        if picture is not None:
+            fields.append('picture')
+            values.append(picture)
+        if description is not None:
+            fields.append('description')
+            values.append(description)
+        if is_done is not None:
+            fields.append('is_done')
+            values.append(is_done)
+        
+        placeholders = ', '.join(['%s'] * len(values))
+        sql = f"INSERT INTO {ItemService.TABLE} ({', '.join(fields)}) VALUES ({placeholders})"
+        item_id = execute_insert(sql, tuple(values))
         sql_select = f"SELECT * FROM {ItemService.TABLE} WHERE id = %s"
         return execute_single(sql_select, (item_id,))
 
     @staticmethod
-    def update(item_id, name=None, price=None, picture=None):
-        """Modifie un item (nom, prix ou image)"""
+    def update(item_id, name=None, price=None, picture=None, description=None, is_done=None):
+        """Modifie un item (nom, prix, image, description ou statut)"""
         updates = []
         params = []
         if name:
@@ -29,8 +46,14 @@ class ItemService:
             updates.append("price = %s")
             params.append(price)
         if picture:
-            updates.append("name = %s")
+            updates.append("picture = %s")
             params.append(picture)
+        if description is not None:
+            updates.append("description = %s")
+            params.append(description)
+        if is_done is not None:
+            updates.append("is_done = %s")
+            params.append(is_done)
         
         if not updates: 
             return

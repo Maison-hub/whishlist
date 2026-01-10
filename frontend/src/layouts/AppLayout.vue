@@ -1,15 +1,14 @@
 <template>
-  <div class="min-h-screen bg-gray-700 flex flex-col">
-    <AppNavbar />
+  <div class="min-h-screen flex flex-col">
+    <NavBar />
     <Toast position="top-right" />
-    <main class="flex-1 flex justify-center px-4 py-10">
-      <div class="w-3xl">
-        <slot />
-      </div>
+    <main>
+      <slot />
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
+import NavBar from "../components/ui/NavBar.vue";
 import AppNavbar from "../components/ui/AppNavbar.vue";
 </script>

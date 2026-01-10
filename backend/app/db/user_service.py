@@ -69,3 +69,15 @@ class UserService:
         """Delete a user"""
         sql = f"DELETE FROM {UserService.TABLE} WHERE id = %s"
         return execute_query(sql, (user_id,))
+    
+    @staticmethod
+    def search_users(query):
+        """Search users by username or email"""
+        sql = f"""
+            SELECT id, username, email, created_at, picture 
+            FROM {UserService.TABLE} 
+            WHERE username LIKE %s OR email LIKE %s
+            ORDER BY username
+        """
+        search_pattern = f"%{query}%"
+        return execute_query(sql, (search_pattern, search_pattern), fetch=True) or []

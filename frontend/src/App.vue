@@ -1,6 +1,7 @@
 <script setup>
 import {useRouter} from "vue-router";
 import axios from "axios";
+import { Toast } from "primevue";
 
 const router = useRouter()
 
@@ -37,7 +38,8 @@ async function logout() {
 </script>
 
 <template>
-  <Button @click="logout">Déconnexion</Button>
+  <!-- <Button @click="logout">Déconnexion</Button> -->
+  <Toast />
   <RouterView />
 </template>
 

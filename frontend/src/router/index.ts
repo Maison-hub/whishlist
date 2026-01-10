@@ -1,10 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import ConnexionForm from "../components/auth/ConnexionForm.vue";
-import InscriptionForm from "../components/auth/InscriptionForm.vue";
-import WishList from "../components/wishlist/WishList.vue";
 import LoginView from "../views/LoginView.vue";
 import RegisterView from "../views/RegisterView.vue";
 import WishlistView from "../views/WishlistView.vue";
+import Index from "../views/Index.vue";
+import YourListsView from "../views/YourLists.vue";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -12,7 +11,7 @@ const router = createRouter({
         {
             path: '/',
             name: 'home',
-            redirect: '/wishlist',
+            component: Index,
             // component: Wishlist,
         },
         {
@@ -26,7 +25,13 @@ const router = createRouter({
             component: RegisterView,
         },
         {
-            path: '/wishlist',
+            path: '/lists',
+            name: 'lists',
+            component: YourListsView,
+            meta: { requiresAuth: true },
+        },
+        {
+            path: '/lists/:listId',
             name: 'wishlist',
             component: WishlistView,
             meta: { requiresAuth: true },

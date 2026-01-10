@@ -7,6 +7,8 @@ from datetime import datetime
 
 wish_bp = Blueprint("wish", __name__, url_prefix="/wishes")
 
+
+
 @wish_bp.route("/export/pdf", methods=["GET"])
 def export_wishlist_pdf():
     # TODO : par user connecté
