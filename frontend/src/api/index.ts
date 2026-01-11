@@ -1,7 +1,7 @@
 import axios, { AxiosInstance } from 'axios'
 
 const api: AxiosInstance = axios.create({
-  baseURL: process.env.VITE_BACKEND_URL || 'http://localhost:5001',
+  baseURL: (import.meta.env.VITE_BACKEND_URL) as string || 'http://localhost:5001',
   headers: {
     'Content-Type': 'application/json',
   },
