@@ -10,6 +10,7 @@ import { useRoute } from "vue-router";
 import type { Item } from '@/types/item'
 import WishForm from "./WishForm.vue";
 import { WishList } from "@/types/list.ts";
+import DoneForm from "@/components/wishlist/DoneForm.vue";
 
 
 const route = useRoute();
@@ -29,6 +30,7 @@ const fetchItems = async () => {
   if (!listId) return
   const items = await itemService.getByList(listId)
   wishes.value = items
+  console.log("Fetched items:", wishes.value);
 }
 
 onMounted(async () => {
@@ -45,14 +47,19 @@ onMounted(async () => {
 })
 
 const selectedItem = ref<Item | undefined>(undefined)
-const showItemForm = ref(false)
 
+const showItemForm = ref(false)
 const showForm = (item?: Item) => {
   selectedItem.value = item
   showItemForm.value = true
 }
 
 const showDoneForm = ref(false)
+const displayDoneForm = (item: Item) => {
+  selectedItem.value = item
+  showDoneForm.value = true
+}
+
 
 const removeItem = async (index: string) => {
   // wishes.value.splice(index, 1)
@@ -77,18 +84,19 @@ const removeItem = async (index: string) => {
         @update:visible="showItemForm = $event" />
     </Dialog>
 
-
-
-<div class="flex gap-2">
-      <!-- <div class="flex justify-end">
-        <Button label="Exporter en PDF"
-          icon="pi pi-file-pdf"
-          severity="danger"
-          @click="exportPdf" />
-      </div> -->
-      <!-- <InputText v-model="newItem"
-        placeholder="Ajouter un wish..."
-        class="flex-1" /> -->
+    <Dialog v-model:visible="showDoneForm"
+      header="Marquer comme fait"
+      :modal="true"
+      :closable="true"
+      :style="{ width: '600px' }">
+      <!-- :list="showItemDialog" -->
+      <DoneForm :visible="showDoneForm"
+        :item="selectedItem"
+        :list-id="listId"
+        @saved="fetchItems(); showDoneForm = false"
+        @update:visible="showDoneForm = $event" />
+    </Dialog>
+    <div class="flex gap-2">
       <Button icon="pi pi-plus"
         label="Ajouter"
         @click="selectedItem = undefined; showForm()" />
@@ -104,35 +112,12 @@ const removeItem = async (index: string) => {
           @click="selectedItem = undefined; showForm()" />
       </div>
     </div>
-    <!-- <div v-else
-      class="space-y-3">
-      <div class="flex gap-4 mb-4">
-        <Dropdown v-model="filterStatus"
-          :options="[
-            { label: 'Tous', value: 'all' },
-            { label: 'Faits', value: 'done' },
-            { label: 'Non faits', value: 'notDone' }
-          ]"
-          placeholder="Filtrer" />
-
-        <Dropdown v-model="sortBy"
-          :options="[
-            { label: 'Date ajout', value: 'date' },
-            { label: 'Alphabetique', value: 'alphabet' }
-          ]"
-          placeholder="Trier" />
-      </div> -->
-
-    <!-- @toggle="wish.done = !wish.done" -->
     <WishCard v-for="item in wishes"
       :key="item.id"
       :item="item"
-      :is-owner="list.isOwner"
+      :is-owner="props.list?.isOwner"
       @remove="removeItem(item.id)"
       @edit="showForm(item)"
-      @toggle="" />
-
+      @toggle="displayDoneForm(item)" />
   </div>
-  <!-- </div> -->
-
 </template>

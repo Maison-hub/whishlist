@@ -2,8 +2,23 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, create_refresh_token, jwt_required, get_jwt_identity, set_access_cookies, set_refresh_cookies, unset_jwt_cookies
 from app.db.user_service import UserService
 from werkzeug.security import check_password_hash
+import random
 
 auth_bp = Blueprint('auth', __name__, url_prefix='/auth') 
+
+# Predefined avatar URLs
+AVATAR_URLS = [
+    "https://images.unsplash.com/photo-1497206365907-f5e630693df0?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YW5pbWFsc3xlbnwwfDJ8MHx8fDA%3D",
+    "https://images.unsplash.com/photo-1525382455947-f319bc05fb35?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YW5pbWFsc3xlbnwwfDJ8MHx8fDA%3D",
+    "https://images.unsplash.com/photo-1634311762173-3b84e4c87ac6?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjh8fGFuaW1hbHN8ZW58MHwyfDB8fHww",
+    "https://images.unsplash.com/photo-1670597757040-9702393f81dc?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDR8fGFuaW1hbHN8ZW58MHwyfDB8fHww",
+    "https://images.unsplash.com/photo-1625831973280-d0015fb62bb9?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDd8fGFuaW1hbHN8ZW58MHwyfDB8fHww",
+    "https://plus.unsplash.com/premium_photo-1723709060226-94c6d0a9b5d7?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8ZnVubnklMjBhbmltYWxzfGVufDB8MnwwfHx8MA%3D%3D",
+    "https://images.unsplash.com/photo-1688388631041-b760c3012dd4?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1729487770405-903d037ea2c3?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1766765395761-3e200b47fa3a?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1621439996231-e79f704e2ee9?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTkyfHxhbmltYWxzfGVufDB8MnwwfHx8MA%3D%3D"
+]
 
 def sanitize_user(user: dict, exclude: list | None = None) -> dict:
     """Return a copy of user dict without keys in exclude (default: password_hash)."""
@@ -25,7 +40,9 @@ def register():
     if existing:
         return jsonify({"msg": "Un utilisateur utilise dejà ce nom"}), 409
 
-    user = UserService.create(username, email, password)
+    avatar_url = random.choice(AVATAR_URLS) + username
+
+    user = UserService.create(username, email, password, picture=avatar_url)
 
     return jsonify({
         "msg": "user created",

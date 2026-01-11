@@ -67,3 +67,32 @@ def get_user(user_id):
     }
     
     return jsonify(safe_user), 200
+
+# Mettre à jour le profil de l'utilisateur connecté
+@user_controller.route('/users/me', methods=['PUT', 'PATCH'])
+@jwt_required()
+def update_current_user():
+    user_id = int(get_jwt_identity())
+    data = request.get_json()
+    
+    username = data.get('username')
+    email = data.get('email')
+    picture = data.get('picture')
+    
+    if not username and not email and not picture:
+        return jsonify({'msg': 'At least one field (username, email, picture) is required to update'}), 400
+    
+    updated_user = UserService.update(user_id, username, email, picture)
+    
+    if not updated_user:
+        return jsonify({'msg': 'User not found'}), 404
+    
+    # Retirer le password_hash
+    safe_user = {
+        'id': updated_user['id'],
+        'username': updated_user['username'],
+        'email': updated_user['email'],
+        'picture': updated_user.get('picture')
+    }
+    
+    return jsonify(safe_user), 200

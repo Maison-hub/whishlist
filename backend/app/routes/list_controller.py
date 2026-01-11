@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.db.list_service import ListService
 from app.db.share_service import ShareService
+from app.db.user_service import UserService
 
 list_controller = Blueprint('list_controller', __name__)
 
@@ -14,9 +15,6 @@ def get_lists():
         'owned_lists': ListService.find_all_by_user(user_id),
         'shared_lists': ShareService.get_shared_lists_for_user(user_id)
     }
-    # lists = ListService.find_all_by_user(user_id)
-    # shared_lists = ShareService.get_shared_lists_for_user(user_id)
-    
     return jsonify(response), 200
 
 @list_controller.route('/lists/<string:list_id>', methods=['GET'])
@@ -32,7 +30,18 @@ def get_list(list_id):
     if lst['user_id'] != user_id and not ShareService.is_list_shared_with_user(list_id, user_id):
         return jsonify({'msg': 'Unauthorized access to this list'}), 403
 
-    lst['is_owner'] = is_owner
+    # Ajouter les infos du propriétaire
+    owner = UserService.find_by_id(lst['user_id'])
+    lst['isOwner'] = is_owner
+    lst['owner'] = {
+        'id': owner['id'],
+        'username': owner['username'],
+        'email': owner['email'],
+        'picture': owner.get('picture')
+    } if owner else None
+    
+    # Optionnel: Ajouter la liste des utilisateurs avec qui c'est partagé
+    lst['shared_with'] = ShareService.get_shared_users(list_id)
 
     return jsonify(lst), 200
 

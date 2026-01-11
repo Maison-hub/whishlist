@@ -35,7 +35,7 @@ class ItemService:
         return execute_single(sql_select, (item_id,))
 
     @staticmethod
-    def update(item_id, name=None, price=None, picture=None, description=None, is_done=None):
+    def update(item_id, name=None, price=None, picture=None, description=None, is_done=None, done_description=None, done_user_id=None):
         """Modifie un item (nom, prix, image, description ou statut)"""
         updates = []
         params = []
@@ -54,6 +54,12 @@ class ItemService:
         if is_done is not None:
             updates.append("is_done = %s")
             params.append(is_done)
+        if done_description is not None:
+            updates.append("done_description = %s")
+            params.append(done_description)
+        if done_user_id is not None:
+            updates.append("done_user_id = %s")
+            params.append(done_user_id)
         
         if not updates: 
             return

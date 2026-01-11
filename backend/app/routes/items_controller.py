@@ -3,6 +3,7 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.db.item_service import ItemService
 from app.db.list_service import ListService
 from app.db.share_service import ShareService
+from app.db.user_service import UserService
 
 items_controller = Blueprint('items_controller', __name__)
 
@@ -46,6 +47,21 @@ def get_list_items(list_id):
         return jsonify({'msg': 'Unauthorized access to this list'}), 403
 
     items = ItemService.find_by_list(list_id)
+
+    # add isdone as boolean and doneUser info
+    for item in items:
+        item['isDone'] = bool(item.get('is_done', 0))
+        item['doneDescription'] = item.get('done_description')
+        if item.get('done_user_id'):
+            done_user = UserService.find_by_id(item['done_user_id'])
+            item['doneUser'] = {
+                'id': done_user['id'],
+                'username': done_user['username'],
+                'email': done_user['email'],
+                'picture': done_user.get('picture')
+            } if done_user else None
+        else:
+            item['doneUser'] = None
 
     return jsonify(items), 200
 
@@ -114,3 +130,25 @@ def delete_list_item(list_id, id):
         return jsonify({'msg': 'Unauthorized access to this list'}), 403
     ItemService.delete(id)
     return jsonify({'msg': 'Item deleted'}), 200
+
+# Mark an item as done (with optional comment)
+# Only shared user can done an item (not owner)
+@items_controller.route('lists/<string:list_id>/items/<string:id>/done', methods=['POST'])
+@jwt_required()
+def mark_item_as_done(list_id, id):
+    user_id = int(get_jwt_identity())
+    
+    if verify_list_ownership(list_id):
+        return jsonify({'msg': 'Owners cannot mark items as done'}), 403
+    
+    if not verify_list_access(list_id):
+        return jsonify({'msg': 'Unauthorized access to this list'}), 403
+    
+    data = request.get_json()
+    comment = data.get('comment')
+    
+    done_description = comment if comment else None
+    
+    updated_item = ItemService.update(id, is_done=True, done_description=done_description, done_user_id=user_id)
+    
+    return jsonify(updated_item), 200

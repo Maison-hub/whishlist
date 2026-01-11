@@ -57,7 +57,6 @@ onMounted(async () => {
   // Just to test the list service
   loadingList.value = true;
   list.value = await listService.getById(route.params.listId as string);
-  console.log("Lists:", list.value);
 });
 
 const exportPdf = async () => {

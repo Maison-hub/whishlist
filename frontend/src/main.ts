@@ -5,7 +5,7 @@ import PrimeVue from 'primevue/config'
 import Aura from '@primeuix/themes/aura'
 import router from "./router";
 import { createPinia } from 'pinia'
-import { ColorPicker, Dialog, Dropdown, Message, Toast, InputGroup } from "primevue";
+import { ColorPicker, Dialog, Dropdown, Message, Toast, InputGroup, Textarea, Popover } from "primevue";
 import Button from "primevue/button";
 import 'primeicons/primeicons.css';
 import Checkbox from "primevue/checkbox";
@@ -58,3 +58,5 @@ app.component('Dropdown',Dropdown)
 app.component('Toast',Toast)
 app.component('Message',Message)
 app.component('InputGroup', InputGroup)
+app.component('Textarea', Textarea)
+app.component('Popover', Popover)

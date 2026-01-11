@@ -6,7 +6,16 @@ export interface Item {
   listId: string
   description?: string
   isDone: boolean
+  doneDescription?: string
   createdAt?: string
+  doneUser?: doneUser
+}
+
+interface doneUser {
+  id: number
+  username: string
+  email?: string
+  picture?: string
 }
 
 export interface CreateItemDto {
