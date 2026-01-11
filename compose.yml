@@ -10,7 +10,7 @@ services:
       - /app/node_modules
     environment:
       - CHOKIDAR_USEPOLLING=true
-      - VITE_BACKEND_URL=http://backend:5000
+      - VITE_BACKEND_URL=http://localhost:5001
     command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
     working_dir: /app
 
