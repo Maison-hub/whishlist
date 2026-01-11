@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import Dialog from 'primevue/dialog'
 import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'
 import { useToast } from 'primevue/usetoast'
@@ -48,7 +47,7 @@ const submitForm = async () => {
   loading.value = true
   try {
     if (props.list) {
-      await listService.update(props.list.id, {
+      await listService.update(Number(props.list.id), {
         name: form.value.name,
         // description: form.value.description || undefined,
       })
