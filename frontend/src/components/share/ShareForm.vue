@@ -134,7 +134,9 @@ const unshare = async (userId: number) => {
 			<div v-if="loadingSharedList" class="text-sm text-slate-600">Chargement...</div>
 			<div v-else>
 				<div v-if="!sharedUsers.length" class="text-sm text-slate-600">Aucun utilisateur.</div>
-				<ul v-else class="divide-y divide-slate-200 dark:divide-slate-700">
+                <ul v-else
+                    class="divide-y divide-black/10">
+              
 					<li v-for="u in sharedUsers" :key="u.id" class="py-2 flex items-center justify-between">
 						<div class="flex items-center gap-3">
 							<img v-if="u.picture" :src="u.picture" alt="avatar" class="w-8 h-8 rounded-full object-cover" />

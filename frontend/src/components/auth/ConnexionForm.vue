@@ -27,6 +27,7 @@ const connexion = async () => {
 
   try {
     const res = await userStore.login(username.value, password.value)
+    await userStore.fetchCurrentUser()
     console.log("Connecté !", res)
     toast.add({ severity: 'success', summary: 'Succès', detail: "Vous êtes connecté avec succès !", life: 3000 })
     router.push('/lists')
@@ -69,7 +70,7 @@ const connexion = async () => {
     <div>
       <Button
           label="Se connecter"
-          class="w-full bg-blue-800 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition duration-300"
+        class="w-full"
           @click="connexion"
       />
     </div>

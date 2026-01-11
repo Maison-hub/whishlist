@@ -75,7 +75,11 @@ const emits = defineEmits<{
             <span class="font-bold">
               {{ props.item.doneUser?.username }}
             </span>
-            <div class="rounded-full bg-gray-300 w-8 h-8"></div>
+            <div class="rounded-full bg-gray-300 w-8 h-8">
+              <img :src="props.item.doneUser?.picture"
+                alt="avatar"
+                class="w-8 h-8 rounded-full object-cover" />
+            </div>
           </div>
           <div v-if="props.item.doneDescription"
             class="py-2 px-3 mr-4 rounded-b-lg rounded-tl-lg bg-white flex flex-col gap-1 shadow-md">
