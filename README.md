@@ -90,3 +90,48 @@ git rebase origin/main
 ```
 C’est comme remettre ton île à jour avec les nouvelles constructions des autres avant de fusionner.
 Et prie pour ne pas avoir de conflits ! 🙏
+
+# 🗄️ Initialiser et remplir la base de données
+
+Avant tout, assure-toi que tes conteneurs tournent grâce à Docker.  
+C’est Docker qui héberge la base de données et c’est **dans le conteneur backend** que tu exécuteras les scripts.
+
+Lance l’environnement :
+
+```bash
+docker compose up -d
+```
+
+## 🧰 Où sont les scripts ?
+
+Les scripts utiles sont dans :
+```bash
+backend/scripts/
+│── init_db.py   # crée les tables
+└── seed_db.py   # remplit avec des données de test
+```
+
+##  1️⃣ Initialiser la base : construire les fondations 🧱
+
+Pour créer toutes les tables (users, lists, items, share…), exécute :
+
+```bash
+docker compose exec backend python scripts/init_db.py
+```
+
+## 2️⃣ Seed la base : ajouter des données à la base 🏘️
+Une base vide, ça manque de vie.
+Exécute-le comme ceci :
+```bash
+docker compose exec backend python scripts/seed_db.py
+``` 
+En quelques instants → la base est pleine et prête pour les tests.
+
+## 3️⃣ Tout réinitialiser : option mode propre 🧼
+Si tu veux repartir de zéro, voici la méthode complète :
+```bash
+docker compose down -v
+docker compose up -d
+docker compose exec backend python scripts/init_db.py
+docker compose exec backend python scripts/seed_db.py
+```
