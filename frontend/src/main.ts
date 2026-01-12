@@ -4,13 +4,17 @@ import App from './App.vue'
 import PrimeVue from 'primevue/config'
 import Aura from '@primeuix/themes/aura'
 import router from "./router";
-import {ColorPicker, Dialog, Dropdown, Message, Toast, ToastService} from "primevue";
+import { createPinia } from 'pinia'
+import { ColorPicker, Dialog, Dropdown, Message, Toast, InputGroup, Textarea, Popover } from "primevue";
 import Button from "primevue/button";
-import { definePreset } from '@primeuix/themes';
 import 'primeicons/primeicons.css';
 import Checkbox from "primevue/checkbox";
+import { definePreset } from '@primeuix/themes';
+import ToastService from 'primevue/toastservice';
+import { useUserStore } from './stores/userStore'
 
-const CustomPreset = definePreset(Aura, {
+
+const MyPreset = definePreset(Aura, {
     semantic: {
         primary: {
             50: '{orange.50}',
@@ -28,14 +32,24 @@ const CustomPreset = definePreset(Aura, {
     }
 });
 
+const pinia = createPinia()
 const app = createApp(App)
+app.use(pinia)
 app.use(PrimeVue, {
     theme: {
-        preset: CustomPreset
+        preset: MyPreset,
+        options: {
+            darkModeSelector: false,
+        },
     }
 });
+
 app.use(router)
 app.use(ToastService);
+// Hydrate l'utilisateur au chargement (token en cookie ou localStorage)
+const userStore = useUserStore(pinia)
+userStore.fetchCurrentUser().catch(() => { })
+app.mount('#app')
 app.component('Checkbox', Checkbox)
 app.component('Button', Button);
 app.component('ColorPicker', ColorPicker);
@@ -43,5 +57,6 @@ app.component('Dialog',Dialog)
 app.component('Dropdown',Dropdown)
 app.component('Toast',Toast)
 app.component('Message',Message)
-
-app.mount('#app')
+app.component('InputGroup', InputGroup)
+app.component('Textarea', Textarea)
+app.component('Popover', Popover)

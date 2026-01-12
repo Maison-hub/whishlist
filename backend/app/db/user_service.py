@@ -35,26 +35,38 @@ class UserService:
         return execute_single(sql, (email,))
     
     @staticmethod
-    def create(name, email, password):
+    def create(name, email, password, picture=None):
         """Create a new user"""
         # hash the password 
         password_hash = generate_password_hash(password)
-        sql = f"INSERT INTO {UserService.TABLE} (username, email, password_hash) VALUES (%s, %s, %s)"
-        user_id = execute_insert(sql, (name, email, password_hash))
+        
+        fields = ['username', 'email', 'password_hash']
+        values = [name, email, password_hash]
+        
+        if picture is not None:
+            fields.append('picture')
+            values.append(picture)
+        
+        placeholders = ', '.join(['%s'] * len(values))
+        sql = f"INSERT INTO {UserService.TABLE} ({', '.join(fields)}) VALUES ({placeholders})"
+        user_id = execute_insert(sql, tuple(values))
         return UserService.find_by_id(user_id)
     
     @staticmethod
-    def update(user_id, name=None, email=None):
+    def update(user_id, name=None, email=None, picture=None):
         """Update a user"""
         updates = []
         params = []
         
         if name is not None:
-            updates.append("name = %s")
+            updates.append("username = %s")
             params.append(name)
         if email is not None:
             updates.append("email = %s")
             params.append(email)
+        if picture is not None:
+            updates.append("picture = %s")
+            params.append(picture)
         
         if not updates:
             return UserService.find_by_id(user_id)
@@ -69,3 +81,15 @@ class UserService:
         """Delete a user"""
         sql = f"DELETE FROM {UserService.TABLE} WHERE id = %s"
         return execute_query(sql, (user_id,))
+    
+    @staticmethod
+    def search_users(query):
+        """Search users by username or email"""
+        sql = f"""
+            SELECT id, username, email, created_at, picture 
+            FROM {UserService.TABLE} 
+            WHERE username LIKE %s OR email LIKE %s
+            ORDER BY username
+        """
+        search_pattern = f"%{query}%"
+        return execute_query(sql, (search_pattern, search_pattern), fetch=True) or []

@@ -1,3 +1,4 @@
+from datetime import timedelta
 from flask import Flask, jsonify
 from flask_jwt_extended import JWTManager
 from werkzeug.exceptions import HTTPException
@@ -37,8 +38,10 @@ def create_app(config_name='development'):
     """Application factory"""
     app = Flask(__name__)
     CORS(app,
+        origins=["http://localhost:5173"],
         supports_credentials=True,
-        resources={r"/*": {"origins": "http://localhost:5173"}}
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
     )
     
     # Load configuration
@@ -47,9 +50,13 @@ def create_app(config_name='development'):
     # JWT configuration
     app.config["JWT_TOKEN_LOCATION"] = ["cookies"]
     app.config["JWT_ACCESS_COOKIE_NAME"] = "access_token_cookie"
+    app.config["JWT_REFRESH_COOKIE_NAME"] = "refresh_token_cookie"
     app.config["JWT_COOKIE_SECURE"] = False  # True si HTTPS
     app.config["JWT_COOKIE_HTTPONLY"] = True
     app.config["JWT_COOKIE_SAMESITE"] = "Lax"
+    app.config["JWT_COOKIE_CSRF_PROTECT"] = False  # Désactiver CSRF car on utilise JWT
+    app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=1)
+    app.config["JWT_REFRESH_TOKEN_EXPIRES"] = timedelta(days=30)
 
     jwt.init_app(app)
 
@@ -64,10 +71,12 @@ def create_app(config_name='development'):
     # Register blueprints
     from app.routes import health_bp, api_bp
     from app.routes.auth_controller import auth_bp
+    # from app.routes.list_controller import list_controller
 
     app.register_blueprint(health_bp)
     app.register_blueprint(api_bp, url_prefix='/api')
     app.register_blueprint(auth_bp, url_prefix='/auth')
+    # app.register_blueprint(list_controller, url_prefix='/api')
     
     _register_error_handlers(app)
 

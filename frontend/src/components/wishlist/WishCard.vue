@@ -1,47 +1,96 @@
 <script setup lang="ts">
-import {Wish} from "../../types/wish.ts";
+import { Item } from "@/types/item.ts";
 
 interface Props{
-  wish:Wish
+  item: Item
+  isOwner: boolean
 }
 const props = defineProps<Props>()
 
 const emits = defineEmits<{
   (e: 'toggle'): void
   (e: 'remove'): void
-  (e: 'edit',wish:Wish): void
+  (e: 'edit', item: Item): void
 }>()
 </script>
 
 <template>
-  <div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm hover:shadow-md transition">
-    <Checkbox :modelValue="wish.done"
-                @update:modelValue="emits('toggle')"
-                binary />
-      <span
-          :class="[
-          props.wish.done
-            ? 'line-through opacity-50 text-red-800'
-            : 'font-medium text-red-800'
-        ]"
-      >
-        {{ props.wish.text }}
-      </span>
-    <Button
-      icon="pi pi-pencil"
-      severity="warning"
-      rounded
-      class="bg-blue-500 text-white hover:bg-blue-700 focus:outline-none"
-      @click="emits('edit',props.wish)"></Button>
-    <Button
-        icon="pi pi-trash"
-        severity="danger"
-        rounded
-        class="bg-red-500 text-white px-2 z-10"
-        @click="emits('remove')">
-    </Button>
-  </div>
+  <div>
+    <div
+      :class="`flex justify-between items-center p-4 bg-white rounded-lg shadow-sm transition ${props.item.isDone ? '' : 'hover:shadow-md'}`">
+      <div class=" flex flex-row items-center gap-4 relative opacity-50">
+        <div v-if="props.item.picture">
+          <img :src="props.item.picture"
+            alt="Image du wish"
+            class="w-32 h-32 object-cover rounded mb-2" />
+        </div>
+        <div class="flex flex-col gap-2 items-start">
+          <div class="flex flex-row items-baseline gap-2">
+            <span :class="` font-bold text-2xl ${props.item.isDone ? 'line-through' : ''}`">
+              {{ props.item.name }}
+            </span>
+            <span v-if="props.item.price"
+              class="font-light italic opacity-60 text-sm">
+              {{ props.item.price }} €
+            </span>
+          </div>
+          <p class="opacity-60">
+            {{ props.item.description }}
+          </p>
+        </div>
+      </div>
+      <div v-if="props.isOwner"
+        class="flex flex-row items-start gap-2">
+        <Button icon="pi pi-pencil"
+          severity="secondary"
+          @click="emits('edit', props.item)"></Button>
+        <Button icon="pi pi-trash"
+          severity="danger"
+          variant="outlined"
+          @click="emits('remove')">
+        </Button>
+      </div>
+      <div v-else
+        class="ml-4 flex flex-row items-center gap-2 opacity-100">
 
+        <Checkbox v-if="props.item.isDone"
+          :key="props.item.id"
+          :modelValue="true"
+          :readonly="true"
+          size="large"
+          binary />
+
+        <Button v-else
+          label="je prend ça"
+          @click="emits('toggle')"
+          variant="outlined" />
+      </div>
+
+    </div>
+    <div v-if="!props.isOwner">
+      <div v-if="props.item.isDone">
+        <div class="flex flex-col gap-2 items-end mr-4 pt-2">
+          <div class="flex flex-row items-center justify-start gap-2">
+            <p>Pris par</p>
+            <span class="font-bold">
+              {{ props.item.doneUser?.username }}
+            </span>
+            <div class="rounded-full bg-gray-300 w-8 h-8">
+              <img :src="props.item.doneUser?.picture"
+                alt="avatar"
+                class="w-8 h-8 rounded-full object-cover" />
+            </div>
+          </div>
+          <div v-if="props.item.doneDescription"
+            class="py-2 px-3 mr-4 rounded-b-lg rounded-tl-lg bg-white flex flex-col gap-1 shadow-md">
+            <p class="text-xs opacity-50">Commentaire de {{ props.item.doneUser?.username }}</p>
+            <p>{{ props.item.doneDescription }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </template>
 
 <style scoped>

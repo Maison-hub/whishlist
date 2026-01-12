@@ -2,6 +2,7 @@
 import NavBar from "./components/NavBar.vue";
 import {useRouter} from "vue-router";
 import axios from "axios";
+import { Toast } from "primevue";
 
 const router = useRouter()
 
@@ -38,8 +39,8 @@ async function logout() {
 </script>
 
 <template>
-  <NavBar />
-  <Button @click="logout">Déconnexion</Button>
+  <!-- <Button @click="logout">Déconnexion</Button> -->
+  <Toast />
   <RouterView />
 </template>
 
