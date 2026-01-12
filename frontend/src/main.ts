@@ -7,7 +7,6 @@ import router from "./router";
 import { createPinia } from 'pinia'
 import { ColorPicker, Dialog, Dropdown, Message, Toast, InputGroup, Textarea, Popover } from "primevue";
 import Button from "primevue/button";
-import { definePreset } from '@primeuix/themes';
 import 'primeicons/primeicons.css';
 import Checkbox from "primevue/checkbox";
 import { definePreset } from '@primeuix/themes';
