@@ -54,3 +54,4 @@ backend-test:
     - python app.py &
     - sleep 5
     - ps aux | grep app.py | grep -v grep
+    - curl -f http://localhost:5000/health
