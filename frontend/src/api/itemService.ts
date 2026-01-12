@@ -24,6 +24,11 @@ export const itemService = {
   async markAsDone(listId: string, itemId: string, comment?: string): Promise<Item> {
     const { data } = await api.post<Item>(`/api/lists/${listId}/items/${itemId}/done`, { comment })
     return data
+  },
+
+  async undoDone(listId: string, itemId: string): Promise<Item> {
+    const { data } = await api.delete<Item>(`/api/lists/${listId}/items/${itemId}/done`)
+    return data
   }
 }
 

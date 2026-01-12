@@ -29,7 +29,8 @@ const navigateToList = () => {
 </script>
 
 <template>
-  <div class="bg-white rounded-lg m-2 p-2 shadow-md hover:shadow-lg transition-shadow duration-200 cursor-pointer" @click="navigateToList">
+  <div class="bg-white rounded-lg p-2 shadow-md hover:shadow-lg transition-shadow duration-200 cursor-pointer"
+    @click="navigateToList">
     <div class="w-52 h-32 relative ">
       <div class="absolute right-1 top-1 flex space-x-2" v-if="props.isOwner">
         <!-- edit and delets button -->

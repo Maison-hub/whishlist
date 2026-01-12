@@ -4,7 +4,9 @@ import Rating from 'primevue/rating';
 import { createSnow, showSnow, destroySnow } from '../utils/pure-snow.js';
 import AuthLayout from '../layouts/AuthLayout.vue';
 import NavBar from '../components/ui/NavBar.vue';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
 const value = ref(5)
 
 onMounted(() => {
@@ -49,8 +51,13 @@ onBeforeUnmount(() => {
                     Create and share your wishlists with friends and family to make your special occasions unforgettable.
                 </p>
                 <div class="pt-4 flex flex-row gap-4">
-                    <Button class="w-fit" label="Create list" />
-                    <Button class="w-fit" label="Create an account" variant="outlined" />
+                <Button class="w-fit"
+                    @click="router.push({ name: 'lists' })"
+                    label="Create list" />
+                <Button class="w-fit"
+                    label="Create an account"
+                    variant="outlined"
+                    @click="router.push({ name: 'register' })" />
                 </div>
                 <div class="flex flex-row items-center justify-around w-full h-full text-black">
                     <div class="flex flex-col items-center justify-center">

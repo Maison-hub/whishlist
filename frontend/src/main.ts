@@ -5,12 +5,13 @@ import PrimeVue from 'primevue/config'
 import Aura from '@primeuix/themes/aura'
 import router from "./router";
 import { createPinia } from 'pinia'
-import { ColorPicker, Dialog, Dropdown, Message, Toast, InputGroup, Textarea, Popover } from "primevue";
+import { ColorPicker, Dialog, Dropdown, Message, Toast, InputGroup, Textarea, Popover, ConfirmDialog } from "primevue";
 import Button from "primevue/button";
 import 'primeicons/primeicons.css';
 import Checkbox from "primevue/checkbox";
 import { definePreset } from '@primeuix/themes';
 import ToastService from 'primevue/toastservice';
+import ConfirmationService from 'primevue/confirmationservice';
 import { useUserStore } from './stores/userStore'
 
 
@@ -46,6 +47,7 @@ app.use(PrimeVue, {
 
 app.use(router)
 app.use(ToastService);
+app.use(ConfirmationService);
 // Hydrate l'utilisateur au chargement (token en cookie ou localStorage)
 const userStore = useUserStore(pinia)
 userStore.fetchCurrentUser().catch(() => { })
@@ -60,3 +62,4 @@ app.component('Message',Message)
 app.component('InputGroup', InputGroup)
 app.component('Textarea', Textarea)
 app.component('Popover', Popover)
+app.component('ConfirmDialog', ConfirmDialog);

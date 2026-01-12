@@ -47,21 +47,28 @@ def get_list_items(list_id):
         return jsonify({'msg': 'Unauthorized access to this list'}), 403
 
     items = ItemService.find_by_list(list_id)
+    is_owner = verify_list_ownership(list_id)
 
-    # add isdone as boolean and doneUser info
+    # add isdone as boolean and doneUser info uniquement pour les utilisateurs non-propriétaires
     for item in items:
-        item['isDone'] = bool(item.get('is_done', 0))
-        item['doneDescription'] = item.get('done_description')
-        if item.get('done_user_id'):
-            done_user = UserService.find_by_id(item['done_user_id'])
-            item['doneUser'] = {
-                'id': done_user['id'],
-                'username': done_user['username'],
-                'email': done_user['email'],
-                'picture': done_user.get('picture')
-            } if done_user else None
+        if is_owner:
+            # Propriétaire voit tout brut
+            item['is_done'] = bool(0)
+            item['done_description'] = None
+            item['done_user'] = None
         else:
-            item['doneUser'] = None
+            item['isDone'] = bool(item.get('is_done', 0))
+            item['doneDescription'] = item.get('done_description')
+            if item.get('done_user_id'):
+                done_user = UserService.find_by_id(item['done_user_id'])
+                item['doneUser'] = {
+                    'id': done_user['id'],
+                    'username': done_user['username'],
+                    'email': done_user['email'],
+                    'picture': done_user.get('picture')
+                } if done_user else None
+            else:
+                item['doneUser'] = None
 
     return jsonify(items), 200
 
@@ -150,5 +157,30 @@ def mark_item_as_done(list_id, id):
     done_description = comment if comment else None
     
     updated_item = ItemService.update(id, is_done=True, done_description=done_description, done_user_id=user_id)
+    
+    return jsonify(updated_item), 200
+
+# Undo item as done
+# Only the user who marked it as done can undo it
+@items_controller.route('lists/<string:list_id>/items/<string:id>/done', methods=['DELETE'])
+@jwt_required()
+def undo_item_as_done(list_id, id):
+    user_id = int(get_jwt_identity())
+    
+    if verify_list_ownership(list_id):
+        return jsonify({'msg': 'Owners cannot undo items'}), 403
+    
+    if not verify_list_access(list_id):
+        return jsonify({'msg': 'Unauthorized access to this list'}), 403
+    
+    # Get the item to check if user is the one who marked it as done
+    item = ItemService.find_by_id(id)
+    if not item:
+        return jsonify({'msg': 'Item not found'}), 404
+    
+    if item.get('done_user_id') != user_id:
+        return jsonify({'msg': 'Only the user who marked it as done can undo it'}), 403
+    
+    updated_item = ItemService.update(id, is_done=False, done_description=None, done_user_id=None)
     
     return jsonify(updated_item), 200
