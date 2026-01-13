@@ -66,24 +66,18 @@ onMounted(async () => {
                 <Skeleton v-for="i in 3" :key="i" height="100px" class="mb-3" />
             </div>
 
-            <div v-else-if="owned_lists.length > 0" class="w-full flex justify-start flex-row flex-wrap gap-4 items-start">
-                <!-- <Card v-for="list in lists" :key="list.id" class="list-card">
-                    <template #title>{{ list.name }}</template>
-                    <template #content>
-                    </template>
-                </Card> -->
-                <ListCard
-                v-for="list in owned_lists" 
-                :key="list.id" 
-                :list="list"
-                @edit="editList(list)"
-                />
+            <div v-else-if="owned_lists.length > 0"
+                class="flex flex-col gap-6 items-start">
+                <div class="w-full flex justify-start flex-row flex-wrap gap-4 items-start">
+                    <ListCard v-for="list in owned_lists"
+                        :key="list.id"
+                        :list="list"
+                        @edit="editList(list)" />
+                </div>
                 <div class="h-full flex items-center justify-center">
-                    <Button 
-                    icon="pi pi-plus" 
-                    label="Créer une liste" 
-                    @click="selectedList = undefined; showAddListDialog()"
-                    />
+                    <Button icon="pi pi-plus"
+                        label="Nouvelle liste"
+                        @click="selectedList = undefined; showAddListDialog()" />
                 </div>
             </div>
 

@@ -75,6 +75,12 @@ class ItemService:
         return execute_query(sql, (item_id,))
     
     @staticmethod
+    def find_by_id(item_id):
+        """Récupérer un item par son ID"""
+        sql = f"SELECT * FROM {ItemService.TABLE} WHERE id = %s"
+        return execute_single(sql, (item_id,))
+    
+    @staticmethod
     def get_items_as_owner(list_id):
         """Le propriétaire voit ses cadeaux mais ne sait pas s'ils sont pris"""
         sql = f"""

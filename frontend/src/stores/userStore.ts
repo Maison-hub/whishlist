@@ -12,6 +12,7 @@ export const useUserStore = defineStore('user', () => {
   const user = ref<User | null>(null)
   const isLoading = ref(false)
   const error = ref<string | null>(null)
+  const initialized = ref(false)
 
   const isAuthenticated = computed(() => user.value !== null)
 
@@ -29,6 +30,16 @@ export const useUserStore = defineStore('user', () => {
       throw err
     } finally {
       isLoading.value = false
+    }
+  }
+
+  async function initializeAuth() {
+    try {
+      await fetchCurrentUser()
+    } catch (err) {
+      user.value = null
+    } finally {
+      initialized.value = true
     }
   }
 
@@ -95,5 +106,7 @@ export const useUserStore = defineStore('user', () => {
     logout,
     fetchCurrentUser,
     clearError,
+    initialized,
+    initializeAuth,
   }
 })
