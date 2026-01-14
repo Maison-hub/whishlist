@@ -111,7 +111,7 @@ backend/scripts/
 └── seed_db.py   # remplit avec des données de test
 ```
 
-##  1️⃣ Initialiser la base : construire les fondations 🧱
+##  1️⃣ Initialiser/Réinitialiser la base : construire les fondations 🧱
 
 Pour créer toutes les tables (users, lists, items, share…), exécute :
 
@@ -126,12 +126,3 @@ Exécute-le comme ceci :
 docker compose exec backend python scripts/seed_db.py
 ``` 
 En quelques instants → la base est pleine et prête pour les tests.
-
-## 3️⃣ Tout réinitialiser : option mode propre 🧼
-Si tu veux repartir de zéro, voici la méthode complète :
-```bash
-docker compose down -v
-docker compose up -d
-docker compose exec backend python scripts/init_db.py
-docker compose exec backend python scripts/seed_db.py
-```

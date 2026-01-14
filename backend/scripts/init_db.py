@@ -8,8 +8,10 @@ db = mysql.connector.connect(
 
 cursor = db.cursor()
 
+cursor.execute("DROP DATABASE IF EXISTS wishlist;")
+
 # Création de la base si elle n'existe pas
-cursor.execute("CREATE DATABASE IF NOT EXISTS wishlist;")
+cursor.execute("CREATE DATABASE wishlist;")
 cursor.execute("USE wishlist;")
 
 # -------------------------
