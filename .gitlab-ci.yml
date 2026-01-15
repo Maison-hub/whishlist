@@ -41,3 +41,17 @@ build_frontend:
     paths:
       - frontend/dist
     expire_in: 1 hour
+
+backend-test:
+  stage: test
+  image: python:3.12
+  script:
+    - cd backend
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - python app.py &
+    - sleep 5
+    - ps aux | grep app.py | grep -v grep
+    - curl -f http://localhost:5000/health
