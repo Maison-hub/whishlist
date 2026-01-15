@@ -14,15 +14,8 @@ export const userService = {
   },
 
     async getMe(): Promise<PublicUser> {
-        try {
-            const { data } = await api.get('/users/me')
-            return data
-        } catch (err: any) {
-            if (err.response && err.response.status === 401) {
-                throw new Error('Not authenticated') // ca va forcer le catch méchamment
-            }
-            throw err
-        }
+        const { data } = await api.get('api/users/me');
+        return data;
     },
 
     // async getById(userId: number): Promise<PublicUser> {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import {ref, onMounted, computed} from 'vue';
 import Button from 'primevue/button';
 import Skeleton from 'primevue/skeleton';
 import AppLayout from '../layouts/AppLayout.vue';
@@ -7,7 +7,7 @@ import ListForm from '@/components/lists/ListForm.vue';
 import listService from '@/api/listService';
 import { WishList } from '@/types/list';
 import ListCard from '@/components/lists/ListCard.vue';
-import userService from "@/api/userService.ts";
+import {useUserStore} from "@/stores/userStore.ts";
 
 
 const owned_lists = ref<WishList[]>([]);
@@ -16,22 +16,19 @@ const loading = ref(true);
 const showListForm = ref(false);
 const selectedList = ref<WishList | undefined>();
 const showDialog = ref(false)
-const user = ref(null)
+const userStore = useUserStore()
 const showAddListDialog = () => {
     showListForm.value = true;
 };
 
 
 onMounted(async () => {
-  try {
-    const me = await userService.getMe()
-    user.value = me
-  } catch (err) {
-    // pas connecté
-    showDialog.value = true
-  } finally {
+  const user = computed(() => userStore.user)
+  if (!user.value) {
+    showDialog.value = true;
+  }
+  else{
     await fetchLists()
-    loading.value = false
   }
 })
 
