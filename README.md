@@ -79,3 +79,14 @@ Rends-toi sur ton navigateur et tape les adresses suivantes afin d'accéder aux 
 - Accès au site : http://localhost:5173/ 
 - Accès à PhpMyAdmin : http://localhost:8080/ (id = root et mdp = root)
 - Accès au Back : http://localhost:5001/
+
+# Documentation du modèle de données
+
+
+
+# Description du fonctionnement
+
+Les principales fonctionnalités disponibles sont :
+    - La création d'une (ou plusieurs) liste(s)
+    - Ajouter des items dans les listes avec une image, un prix, une description, et un nom
+    - Partager la liste à d'autres utilisateurs afin qu'ils puissent voir le contenu
