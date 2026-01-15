@@ -57,7 +57,6 @@ router.beforeEach(async (to, from, next) => {
     }
 
     const isAuthenticated = userStore.isAuthenticated;
-    // console.log("Navigation guard: ", to.fullPath, " | Authenticated: ", isAuthenticated, "| User:", userStore.user);
 
     // Si la route nécessite une authentification
     if (to.meta.requiresAuth && !isAuthenticated) {
