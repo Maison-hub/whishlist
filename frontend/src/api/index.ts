@@ -1,4 +1,5 @@
 import axios, { AxiosInstance } from 'axios'
+import { useRouter } from 'vue-router'
 
 const api: AxiosInstance = axios.create({
   baseURL: (import.meta.env.VITE_BACKEND_URL) as string || 'http://localhost:5001',
@@ -13,13 +14,6 @@ export function setAuthToken(token: string | null) {
   else delete api.defaults.headers.common['Authorization']
 }
 
-// // Try to restore token from localStorage on load (optional)
-// try {
-//   const savedToken = localStorage.getItem('token')
-//   if (savedToken) setAuthToken(savedToken)
-// } catch (e) {
-//   // ignore (e.g., during SSR)
-// }
 let isRefreshing = false
 let failedQueue: any[] = []
 
@@ -42,6 +36,14 @@ api.interceptors.response.use(
 
     // Si 401 et pas déjà tenté de refresh
     if (error?.response?.status === 401 && !originalRequest._retry) {
+      // Si c'est déjà le endpoint /auth/refresh ou /auth/me qui fail, on ne tente pas de refresh
+      if (originalRequest.url?.includes('/auth/refresh') ||
+          originalRequest.url?.includes('/auth/me') ||
+          originalRequest.url?.includes('/auth/login')
+      ) {
+        return Promise.reject(error)
+      }
+
       if (isRefreshing) {
         // Mettre en file d'attente
         return new Promise((resolve, reject) => {
@@ -63,9 +65,8 @@ api.interceptors.response.use(
         return api(originalRequest)
       } catch (refreshError) {
         processQueue(refreshError, null)
-        // Rediriger vers login ou déconnecter
-        localStorage.removeItem('token')
-        window.location.href = '/login'
+        // Ne pas faire de redirection automatique, laisser le router guard gérer ça
+        console.log('Token refresh failed, user needs to login again')
         return Promise.reject(refreshError)
       } finally {
         isRefreshing = false
