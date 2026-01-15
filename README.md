@@ -86,7 +86,10 @@ Rends-toi sur ton navigateur et tape les adresses suivantes afin d'accéder aux 
 
 # Description du fonctionnement
 
-Les principales fonctionnalités disponibles sont :
-    - La création d'une (ou plusieurs) liste(s)
-    - Ajouter des items dans les listes avec une image, un prix, une description, et un nom
-    - Partager la liste à d'autres utilisateurs afin qu'ils puissent voir le contenu
+Les principales fonctionnalités disponibles sont : 
+
+- La création d'une (ou plusieurs) liste(s) 
+- Ajouter des items dans les listes avec une image, un prix, une description, et un nom 
+- Partager la liste à d'autres utilisateurs afin qu'ils puissent voir le contenu
+
+
