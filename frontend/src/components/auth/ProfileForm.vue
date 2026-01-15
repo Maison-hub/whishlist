@@ -137,13 +137,6 @@ const showImageError = () => {
 
       <div class="flex w-full justify-end items-center gap-3">  
         <Button
-            label="Annuler"
-            size="small"
-            severity="secondary"
-            variant="outlined"
-            @click="emit('update:visible', false)"
-        />
-        <Button
             label="Enregistrer"
             size="small"
             type="submit"

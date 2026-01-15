@@ -19,19 +19,19 @@ class ListService:
         return execute_single(sql, (list_id,))
     
     @staticmethod
-    def create(name, user_id):
+    def create(name, user_id, picture=None):
         """Crée une nouvelle liste de souhaits"""
         list_id = str(uuid.uuid4())
-        sql = f"INSERT INTO {ListService.TABLE} (id, name, user_id) VALUES (%s, %s, %s)"
-        execute_query(sql, (list_id, name, user_id))
+        sql = f"INSERT INTO {ListService.TABLE} (id, name, user_id, picture) VALUES (%s, %s, %s, %s)"
+        execute_query(sql, (list_id, name, user_id, picture))
         return ListService.find_by_id(list_id)
 
     # update
     @staticmethod
-    def update_list(user_id, list_id, title):
+    def update_list(user_id, list_id, title, picture=None):
         """Met à jour le titre d'une liste"""
-        sql = f"UPDATE {ListService.TABLE} SET name = %s WHERE id = %s AND user_id = %s"
-        execute_query(sql, (title, list_id, user_id))
+        sql = f"UPDATE {ListService.TABLE} SET name = %s, picture = %s WHERE id = %s AND user_id = %s"
+        execute_query(sql, (title, picture, list_id, user_id))
         return ListService.find_by_id(list_id)
 
     @staticmethod

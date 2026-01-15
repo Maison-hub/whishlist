@@ -56,12 +56,12 @@ def register():
 @auth_bp.route('/login', methods=['POST'])
 def login():
     data = request.get_json() or {}
-    username = data.get('username')
+    email = data.get('email')
     password = data.get('password')
-    if not username or not password:
+    if not email or not password:
         return jsonify({"msg": "Nom d'utilisateur et mot de passe requis"}), 400
 
-    user = UserService.find_by_username(username)
+    user = UserService.find_by_email(email)
     if not user or not check_password_hash(user.get('password_hash'), password):
         return jsonify({"msg": "Mauvais identifiants"}), 401
 

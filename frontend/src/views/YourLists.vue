@@ -95,7 +95,9 @@ const editList = (list: WishList) => {
                     <ListCard v-for="list in owned_lists"
                         :key="list.id"
                         :list="list"
-                        @edit="editList(list)" />
+                        @edit="editList(list)"
+                        :is-owner="true"
+                        />
                 </div>
                 <div class="h-full flex items-center justify-center">
                     <Button icon="pi pi-plus"

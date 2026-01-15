@@ -45,14 +45,15 @@ def seed_database():
         # -----------------------------
         lists = []
         lists_uuid_map = {}
+        list_pictures = "https://images.unsplash.com/photo-1529180979161-06b8b6d6f2be?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGZhbWlsbHl8ZW58MHx8MHx8fDA%3D"
 
         for username in user_map:
             list_id = str(uuid.uuid4())
             lists_uuid_map[user_map[username]] = list_id
-            lists.append((list_id, user_map[username], f"Liste de {username}"))
+            lists.append((list_id, user_map[username], f"Liste de {username}", list_pictures))
 
         cursor.executemany(
-            "INSERT INTO lists (id, user_id, name) VALUES (%s, %s, %s)",
+            "INSERT INTO lists (id, user_id, name, picture) VALUES (%s, %s, %s, %s)",
             lists
         )
         db.commit()

@@ -64,11 +64,10 @@ def create_list():
     user_id = int(get_jwt_identity())
     data = request.get_json()
     name = data.get('name')
-
+    picture = data.get('picture')
     if not name:
         return jsonify({'msg': 'Name is required'}), 400
-
-    new_list = ListService.create(name, user_id)
+    new_list = ListService.create(name, user_id, picture)
     return jsonify(new_list), 201
 
 @list_controller.route('/lists/<string:list_id>', methods=['PUT'])
@@ -77,9 +76,10 @@ def update_list(list_id):
     user_id = int(get_jwt_identity())
     data = request.get_json()
     name = data.get('name')
+    picture = data.get('picture')
     if not name:
         return jsonify({'msg': 'Name is required'}), 400
-    updated_list = ListService.update_list(user_id, list_id, name)
+    updated_list = ListService.update_list(user_id, list_id, name, picture)
     return jsonify(updated_list), 200
 
 # Delete a list
