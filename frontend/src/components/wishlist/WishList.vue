@@ -12,6 +12,7 @@ import WishForm from "./WishForm.vue";
 import { WishList } from "@/types/list.ts";
 import DoneForm from "@/components/wishlist/DoneForm.vue";
 import { useUserStore } from "@/stores/userStore.ts";
+import StatsEmbed from "@/components/lists/StatsEmbed.vue";
 
 
 const userStore = useUserStore();
@@ -123,5 +124,11 @@ const removeItem = async (index: string) => {
       @edit="showForm(item)"
       @toggle="displayDoneForm(item)"
       @updated="fetchItems()" />
+    <div class="pt-8 flex flex-col gap-4">
+      <!-- <hr class="opacity-10"/> -->
+      <div class="h-px w-full bg-black/10"></div>
+      <span class="text-lg font-semibold text-black/50">Statistiques</span>
+    </div>
+    <StatsEmbed :listId="listId" />
   </div>
 </template>
