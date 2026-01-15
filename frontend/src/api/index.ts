@@ -37,7 +37,10 @@ api.interceptors.response.use(
     // Si 401 et pas déjà tenté de refresh
     if (error?.response?.status === 401 && !originalRequest._retry) {
       // Si c'est déjà le endpoint /auth/refresh ou /auth/me qui fail, on ne tente pas de refresh
-      if (originalRequest.url?.includes('/auth/refresh') || originalRequest.url?.includes('/auth/me')) {
+      if (originalRequest.url?.includes('/auth/refresh') ||
+          originalRequest.url?.includes('/auth/me') ||
+          originalRequest.url?.includes('/auth/login')
+      ) {
         return Promise.reject(error)
       }
 
