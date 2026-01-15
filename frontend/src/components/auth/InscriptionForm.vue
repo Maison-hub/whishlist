@@ -31,11 +31,9 @@ const register = async () => {
 
   try {
     const res = await userStore.register(username.value, email.value, password.value)
-    console.log("Succès :", res)
     toast.add({ severity: 'success', summary: 'Succès', detail: "Votre compte est créé !", life: 3000 })
     router.push('/login')
   } catch (err) {
-    console.log("Erreur backend :", err.response?.data)
     toast.add({ severity: 'error', summary: 'Erreur', detail: err.response?.data?.msg || "Erreur inconnue", life: 3000 })
   }
 }

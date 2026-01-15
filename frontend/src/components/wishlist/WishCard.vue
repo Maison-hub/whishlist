@@ -28,7 +28,6 @@ const loading = ref(false)
 const isChecked = ref(props.item.isDone)
 
 const undoDone = () => {
-  console.log("Requesting undo done for item:", props.item);
   confirm.require({
     message: 'Êtes-vous sûr de vouloir retirer votre "pris" ?',
     header: 'Confirmation',

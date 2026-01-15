@@ -26,13 +26,11 @@ const connexion = async () => {
   if (!email.value || !password.value) return
 
   try {
-    const res = await userStore.login(email.value, password.value)
+    await userStore.login(email.value, password.value)
     await userStore.fetchCurrentUser()
-    console.log("Connecté !", res)
     toast.add({ severity: 'success', summary: 'Succès', detail: "Vous êtes connecté avec succès !", life: 3000 })
     router.push('/lists')
   } catch (err) {
-    console.log("Erreur backend :", err.response?.data)
     toast.add({ severity: 'error', summary: 'Erreur', detail: err.response?.data?.msg || "Erreur inconnue", life: 3000 })
   }
 }
@@ -75,7 +73,7 @@ const connexion = async () => {
         <Button label="Se connecter"
         type="submit"
         class="w-full"
-        @click="connexion" />
+        />
       </div>
       <div class="text-center text-sm text-gray-600">
         <p>Pas encore de compte ?

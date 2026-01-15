@@ -33,14 +33,12 @@ onMounted(async () => {
 })
 
 const fetchLists = async () => {
-    console.log("Fetching lists...");
   try {
     loading.value = true;
     const response = await listService.getAll();
     owned_lists.value = response.owned_lists;
     shared_lists.value = response.shared_lists;
   } catch (error) {
-    console.error('Error fetching lists:', error);
   } finally {
     loading.value = false;
   }

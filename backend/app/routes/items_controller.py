@@ -151,6 +151,13 @@ def mark_item_as_done(list_id, id):
     if not verify_list_access(list_id):
         return jsonify({'msg': 'Unauthorized access to this list'}), 403
     
+    # check if item is already done
+    item = ItemService.find_by_id(id)
+    if not item:
+        return jsonify({'msg': 'Item not found'}), 404
+    if item.get('is_done'):
+        return jsonify({'msg': 'Ho non il semble que quelqu\'un a déjà pris cela 😢'}), 400
+    
     data = request.get_json()
     comment = data.get('comment')
     

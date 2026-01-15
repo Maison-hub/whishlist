@@ -57,7 +57,6 @@ const submitForm = async () => {
 
   loading.value = true
   try {
-    console.log("Submitting form for list ID:", props.listId, "with item:", props.item?.id);
     if (props.item && props.listId) {
       await itemService.update(props.listId, props.item.id, {
         name: form.value.name,
@@ -67,7 +66,6 @@ const submitForm = async () => {
       })
       toast.add({ severity: 'success', summary: 'Succès', detail: 'Wish mise à jour', life: 3000 })
     } else {
-      console.log("Creating wish for list ID:", props.listId);
       await itemService.create(
         props.listId,
         {

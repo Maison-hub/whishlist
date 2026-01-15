@@ -25,7 +25,6 @@ onMounted(() => {
     const randomImage = CoverImagesProvider.getRandomCoverImage()
     form.value.picture = randomImage
   }
-  console.log("ListForm mounted with list:", props.list)
 })
 
 const toast = useToast()

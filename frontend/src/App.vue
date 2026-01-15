@@ -30,7 +30,6 @@ async function logout() {
       return
     }
 
-    console.log("Erreur backend :", err.response?.data)
     alert(err.response?.data?.msg || "Erreur inconnue")
   }
 }

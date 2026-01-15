@@ -45,7 +45,7 @@ class ShareService:
     def get_shared_lists_for_user(user_id):
         """Récupérer toutes les listes partagées avec un utilisateur"""
         sql = f"""
-            SELECT l.id, l.name, l.created_at, l.user_id, u.username as owner_username
+            SELECT l.id, l.name, l.created_at, l.user_id, l.picture, u.username as owner_username
             FROM {ShareService.TABLE} s
             JOIN lists l ON s.list_id = l.id
             JOIN users u ON l.user_id = u.id
