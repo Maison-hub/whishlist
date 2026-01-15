@@ -56,7 +56,7 @@ backend/scripts/
 └── seed_db.py   # remplit avec des données de test
 ```
 
-###  1️⃣ Initialiser/Réinitialiser la base : construire les fondations 🧱
+### 1️⃣ Initialiser/Réinitialiser la base : construire les fondations 🧱
 
 Pour créer toutes les tables (users, lists, items, share…), exécute :
 
