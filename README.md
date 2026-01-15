@@ -86,21 +86,21 @@ Rends-toi sur ton navigateur et tape les adresses suivantes afin d'accéder aux 
 
 # Description du fonctionnement
 
-## Principales fonctionnalités disponibles
+### Principales fonctionnalités disponibles
 
 - La création d'une (ou plusieurs) liste(s) 
 - Ajouter des items dans les listes avec une image, un prix, une description, et un nom 
 - Partager la liste à d'autres utilisateurs afin qu'ils puissent voir le contenu
 
-## Schéma général du code
+### Schéma général du code
 
 
 
-## Choix technique
+### Choix technique
 
 
 
-## Pistes d'améliorations éventuelles
+### Pistes d'améliorations éventuelles
 
 - Gestion des images (ne pas utiliser des liens)
 - Système de messagerie en temps réel (websocket)
