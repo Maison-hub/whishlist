@@ -98,9 +98,9 @@ Rends-toi sur ton navigateur et tape les adresses suivantes afin d'accéder aux 
 
 ### Choix technique
 
+de
 
-
-### Pistes d'améliorations éventuelles
+### Pistes d'améliorations éventuelles
 
 - Gestion des images (ne pas utiliser des liens)
 - Système de messagerie en temps réel (websocket)
