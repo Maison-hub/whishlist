@@ -9,31 +9,31 @@ Bienvenue dans le projet Wishlist ! Ce projet a pour but de permettre aux utilis
 - Pré-requis (docker)
 - Commandes pour installer docker : 
         1) Mettre à jour votre système : 
-        '''bash
+        ```bash
         sudo apt upgrade
-        '''
+        ```
         2) Installer les paquets pré-requis : 
-        '''bash
+        ```bash
         sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common
-        '''
+        ```
         3) Ajouter les dêpots Docker : 
-        '''bash
+        ```bash
         curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
         sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
         sudo apt update
-        '''
+        ```
         4) Installer Docker : 
-        '''bash
+        ```bash
         sudo apt install docker-ce
-        '''
+        ```
         5) Vérifier le status du Docker : 
-        '''bash
+        ```bash
         sudo systemctl status docker
-        '''
+        ```
         6) Tester que Docker fonctionne : 
-        '''bash
+        ```bash
         sudo docker run hello-world
-        '''
+        ```
 
 
 ## 🗄️ Initialiser et remplir la base de données
