@@ -98,7 +98,7 @@ Rends-toi sur ton navigateur et tape les adresses suivantes afin d'accéder aux 
 
 ### 3️⃣ Choix technique
 
-docker
+On a utiliser docker pour pouvoir avoir 2 conteners différents le baack et le front
 
 ### 4️⃣ Pistes d'améliorations éventuelles
 
