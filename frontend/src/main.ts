@@ -49,8 +49,8 @@ app.use(router)
 app.use(ToastService);
 app.use(ConfirmationService);
 // Hydrate l'utilisateur au chargement (token en cookie ou localStorage)
-const userStore = useUserStore(pinia)
-userStore.fetchCurrentUser().catch(() => { })
+// const userStore = useUserStore(pinia)
+// userStore.fetchCurrentUser().catch(() => { })
 app.mount('#app')
 app.component('Checkbox', Checkbox)
 app.component('Button', Button);

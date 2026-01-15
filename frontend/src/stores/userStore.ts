@@ -86,7 +86,7 @@ export const useUserStore = defineStore('user', () => {
       }
       error.value = err instanceof Error ? err.message : 'Erreur lors de la récupération de l\'utilisateur'
       user.value = null
-      throw err
+      return null
     } finally {
       isLoading.value = false
     }
