@@ -126,3 +126,11 @@ Exécute-le comme ceci :
 docker compose exec backend python scripts/seed_db.py
 ``` 
 En quelques instants → la base est pleine et prête pour les tests.
+
+## 3️⃣ Accès au site, PhpMyAdmin et Back
+
+Rends-toi sur ton navigateur et tape les adresses suivantes afin d'accéder aux différents services : 
+
+- Accès au site : http://localhost:5173/ 
+- Accès à PhpMyAdmin : http://localhost:8080/ (id = root et mdp = root)
+- Accès au Back : http://localhost:5001/
