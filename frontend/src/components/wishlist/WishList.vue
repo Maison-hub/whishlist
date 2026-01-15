@@ -11,8 +11,10 @@ import type { Item } from '@/types/item'
 import WishForm from "./WishForm.vue";
 import { WishList } from "@/types/list.ts";
 import DoneForm from "@/components/wishlist/DoneForm.vue";
+import { useUserStore } from "@/stores/userStore.ts";
 
 
+const userStore = useUserStore();
 const route = useRoute();
 const newItem = ref<string>("")
 const wishes = ref<Item[]>([])
@@ -116,8 +118,10 @@ const removeItem = async (index: string) => {
       :key="item.id"
       :item="item"
       :is-owner="props.list?.isOwner"
+      :list-id="listId"
       @remove="removeItem(item.id)"
       @edit="showForm(item)"
-      @toggle="displayDoneForm(item)" />
+      @toggle="displayDoneForm(item)"
+      @updated="fetchItems()" />
   </div>
 </template>

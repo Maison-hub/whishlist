@@ -10,5 +10,4 @@
 
 <script setup lang="ts">
 import NavBar from "../components/ui/NavBar.vue";
-import AppNavbar from "../components/ui/AppNavbar.vue";
 </script>

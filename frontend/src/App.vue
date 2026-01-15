@@ -1,8 +1,7 @@
 <script setup>
-import NavBar from "./components/NavBar.vue";
 import {useRouter} from "vue-router";
 import axios from "axios";
-import { Toast } from "primevue";
+import { Toast, ConfirmDialog } from "primevue";
 
 const router = useRouter()
 
@@ -41,6 +40,7 @@ async function logout() {
 <template>
   <!-- <Button @click="logout">Déconnexion</Button> -->
   <Toast />
+  <ConfirmDialog></ConfirmDialog>
   <RouterView />
 </template>
 

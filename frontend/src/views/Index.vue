@@ -4,7 +4,9 @@ import Rating from 'primevue/rating';
 import { createSnow, showSnow, destroySnow } from '../utils/pure-snow.js';
 import AuthLayout from '../layouts/AuthLayout.vue';
 import NavBar from '../components/ui/NavBar.vue';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
 const value = ref(5)
 
 onMounted(() => {
