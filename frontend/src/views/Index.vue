@@ -51,13 +51,12 @@ onBeforeUnmount(() => {
                     Create and share your wishlists with friends and family to make your special occasions unforgettable.
                 </p>
                 <div class="pt-4 flex flex-row gap-4">
-                <Button class="w-fit"
-                    @click="router.push({ name: 'lists' })"
-                    label="Create list" />
-                <Button class="w-fit"
-                    label="Create an account"
-                    variant="outlined"
-                    @click="router.push({ name: 'register' })" />
+                  <router-link to="/lists">
+                    <Button class="w-fit" label="Create list"/>
+                  </router-link>
+                  <router-link to="/register">
+                    <Button class="w-fit" label="Create an account" variant="outlined" />
+                  </router-link>
                 </div>
                 <div class="flex flex-row items-center justify-around w-full h-full text-black">
                     <div class="flex flex-col items-center justify-center">

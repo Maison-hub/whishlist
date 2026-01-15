@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import {ref, onMounted, computed} from 'vue';
 import Button from 'primevue/button';
 import Skeleton from 'primevue/skeleton';
 import AppLayout from '../layouts/AppLayout.vue';
@@ -7,6 +7,7 @@ import ListForm from '@/components/lists/ListForm.vue';
 import listService from '@/api/listService';
 import { WishList } from '@/types/list';
 import ListCard from '@/components/lists/ListCard.vue';
+import {useUserStore} from "@/stores/userStore.ts";
 
 
 const owned_lists = ref<WishList[]>([]);
@@ -14,9 +15,22 @@ const shared_lists = ref<WishList[]>([]);
 const loading = ref(true);
 const showListForm = ref(false);
 const selectedList = ref<WishList | undefined>();
+const showDialog = ref(false)
+const userStore = useUserStore()
 const showAddListDialog = () => {
     showListForm.value = true;
 };
+
+
+onMounted(async () => {
+  const user = computed(() => userStore.user)
+  if (!user.value) {
+    showDialog.value = true;
+  }
+  else{
+    await fetchLists()
+  }
+})
 
 const fetchLists = async () => {
     console.log("Fetching lists...");
@@ -37,15 +51,24 @@ const editList = (list: WishList) => {
     showListForm.value = true;
 };
 
-onMounted(async () => {
-    await fetchLists();
-});
-
 
 </script>
 
 <template>
     <AppLayout>
+      <Dialog header="Accès interdit" v-model:visible="showDialog" modal closable>
+        <p>Vous devez être connecté pour accéder à cette page.</p>
+        <div class="flex gap-2 mt-3">
+          <router-link to="/login">
+
+          <Button label="Se connecter" class="p-button-primary" />
+          </router-link>
+          <router-link to="/register">
+
+          <Button label="Créer un compte" class="p-button-secondary" />
+          </router-link>
+        </div>
+      </Dialog>
         <div class="py-8 px-16 your-lists">
             <Dialog 
                 v-model:visible="showListForm" 

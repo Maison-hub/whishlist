@@ -62,6 +62,7 @@ import { useRoute, useRouter } from "vue-router";
 import { useToast } from "primevue/usetoast";
 import { open } from "fs";
 import ShareForm from "@/components/share/ShareForm.vue";
+import exportService from "@/api/exportService.ts";
 
 const showShareForm = ref(false);
 
@@ -92,25 +93,14 @@ const formatDate = (dateString) => {
 
 const exportPdf = async () => {
   try {
-    const response = await fetch('/api/wishes/export/pdf', {
-      method: 'GET',
-      // headers: { Authorization: `Bearer ${token}` } // plus tard
-    })
+    const blob = await exportService.export(route.params.listId as string)
 
-    if (!response.ok) {
-      throw new Error('Erreur lors de l’export')
-    }
-
-
-    const blob = await response.blob()
     const url = window.URL.createObjectURL(blob)
-
     const a = document.createElement('a')
     a.href = url
     a.download = 'wishlist.pdf'
     document.body.appendChild(a)
     a.click()
-
     document.body.removeChild(a)
     window.URL.revokeObjectURL(url)
 

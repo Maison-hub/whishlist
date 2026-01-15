@@ -14,8 +14,8 @@ export const userService = {
   },
 
     async getMe(): Promise<PublicUser> {
-        const { data } = await api.get<PublicUser>(`/api/users/me`)
-        return data
+        const { data } = await api.get('api/users/me');
+        return data;
     },
 
     // async getById(userId: number): Promise<PublicUser> {
