@@ -98,7 +98,7 @@ Rends-toi sur ton navigateur et tape les adresses suivantes afin d'accéder aux 
 
 ### Choix technique
 
-de
+docker
 
 ### Pistes d'améliorations éventuelles
 
