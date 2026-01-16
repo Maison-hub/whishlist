@@ -11,9 +11,9 @@ interface AuthResponse {
 }
 
 export const authService = {
-  async login(username: string, password: string) {
-    const { data } = await api.post<AuthResponse>('/auth/login', { username, password })
-    if (data.access_token) setAuthToken(data.access_token) // DEPRECATED: now using httpOnly cookies
+  async login(email: string, password: string) {
+    const { data } = await api.post<AuthResponse>('/auth/login', { email, password })
+    if (data.access_token) setAuthToken(data.access_token)
     return data
   },
 

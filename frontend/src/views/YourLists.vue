@@ -33,14 +33,12 @@ onMounted(async () => {
 })
 
 const fetchLists = async () => {
-    console.log("Fetching lists...");
   try {
     loading.value = true;
     const response = await listService.getAll();
     owned_lists.value = response.owned_lists;
     shared_lists.value = response.shared_lists;
   } catch (error) {
-    console.error('Error fetching lists:', error);
   } finally {
     loading.value = false;
   }
@@ -95,7 +93,9 @@ const editList = (list: WishList) => {
                     <ListCard v-for="list in owned_lists"
                         :key="list.id"
                         :list="list"
-                        @edit="editList(list)" />
+                        @edit="editList(list)"
+                        :is-owner="true"
+                        />
                 </div>
                 <div class="h-full flex items-center justify-center">
                     <Button icon="pi pi-plus"

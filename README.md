@@ -30,7 +30,7 @@ backend/scripts/
 
 ### 1️⃣ Initialiser/Réinitialiser la base : construire les fondations 🧱
 
-Pour créer toutes les tables (users, lists, items, share…), exécute :
+Pour créer toutes les tables (users, lists, items, share…), ou pour refresh la base exécute :
 
 ```bash
 docker compose exec backend python scripts/init_db.py

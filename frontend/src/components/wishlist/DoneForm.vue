@@ -13,11 +13,10 @@ const props = defineProps<{
   item: Item
 }>()
 
-console.log("DoneForm props:", props.item);
-
 const emit = defineEmits<{
   (e: 'update:visible', value: boolean): void
   (e: 'saved'): void
+  (e: 'needFetchLists'): void
 }>()
 const toast = useToast()
 const loading = ref(false)
@@ -28,16 +27,14 @@ const form = ref({
     })
 const onSubmit = async () => {
     loading.value = true
-    console.log("Marking item as done with comment:", props.item, form.value.comment);
     try {
         await itemService.markAsDone(props.listId, props.item.id, form.value.comment)
-        console.log("Item marked as done successfully");
         toast.add({ severity: 'success', summary: 'Succès', detail: 'Le wish a été marqué comme fait', life: 3000 })
         emit('saved')
         emit('update:visible', false)
     } catch (e: any) {
-        console.error("Error marking item as done:", e);
         toast.add({ severity: 'error', summary: 'Erreur', detail: e?.response?.data?.msg || 'Impossible de marquer le wish comme fait', life: 3000 })
+        emit('needFetchLists')
     } finally {
         loading.value = false
     }

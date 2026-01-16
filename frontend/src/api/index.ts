@@ -66,7 +66,6 @@ api.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError, null)
         // Ne pas faire de redirection automatique, laisser le router guard gérer ça
-        console.log('Token refresh failed, user needs to login again')
         return Promise.reject(refreshError)
       } finally {
         isRefreshing = false

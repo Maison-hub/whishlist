@@ -17,11 +17,11 @@ export const listService = {
     return data
   },
 
-  async remove(listId: number): Promise<void> {
+  async remove(listId: string): Promise<void> {
     await api.delete(`/api/lists/${listId}`)
   },
 
-  async update(listId: number, payload: Partial<CreateListDto>): Promise<WishList> {
+  async update(listId: string, payload: Partial<CreateListDto>): Promise<WishList> {
     const { data } = await api.put<WishList>(`/api/lists/${listId}`, payload)
     return data
   },

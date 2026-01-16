@@ -32,7 +32,6 @@ const fetchItems = async () => {
   if (!listId) return
   const items = await itemService.getByList(listId)
   wishes.value = items
-  console.log("Fetched items:", wishes.value);
 }
 
 onMounted(async () => {
@@ -96,7 +95,9 @@ const removeItem = async (index: string) => {
         :item="selectedItem"
         :list-id="listId"
         @saved="fetchItems(); showDoneForm = false"
-        @update:visible="showDoneForm = $event" />
+        @update:visible="showDoneForm = $event"
+        @needFetchLists="fetchItems()" 
+        />
     </Dialog>
     <div class="flex gap-2">
       <Button icon="pi pi-plus"

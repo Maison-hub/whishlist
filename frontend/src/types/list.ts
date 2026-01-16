@@ -10,4 +10,6 @@ export interface WishList {
 
 export interface CreateListDto {
   name: string
+  picture?: string
+  description?: string
 }
