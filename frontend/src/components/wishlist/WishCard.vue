@@ -127,7 +127,7 @@ const undoDoneItem = async () => {
           iconPos="right" />
 
         <Button v-else-if="!props.item.isDone"
-          label="je prend ça"
+          label="Je prend ça"
           @click="emits('toggle')"
           variant="outlined" />
       </div>

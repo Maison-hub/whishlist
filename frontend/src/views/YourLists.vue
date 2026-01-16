@@ -105,7 +105,7 @@ const editList = (list: WishList) => {
             </div>
 
             <div v-else class="empty-state w-full flex flex-col items-center justify-center gap-4 p-6">
-                <p>No lists yet. Create your first one!</p>
+                <p>Pas encore de liste. Créez la première !</p>
                 <Button 
                     icon="pi pi-plus" 
                     label="Créer une liste" 
