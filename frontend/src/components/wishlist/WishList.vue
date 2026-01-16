@@ -1,17 +1,15 @@
 <script lang="ts" setup>
-import { computed, onMounted, ref } from "vue"
-import InputText from "primevue/inputtext"
+import {onMounted, ref} from "vue"
 import Button from "primevue/button"
-import { Wish } from "../../types/wish.ts"
 import WishCard from "./WishCard.vue";
 import {useToast} from "primevue";
 import itemService from "@/api/itemService.ts";
-import { useRoute } from "vue-router";
-import type { Item } from '@/types/item'
+import {useRoute} from "vue-router";
+import type {Item} from '@/types/item'
 import WishForm from "./WishForm.vue";
-import { WishList } from "@/types/list.ts";
+import {WishList} from "@/types/list.ts";
 import DoneForm from "@/components/wishlist/DoneForm.vue";
-import { useUserStore } from "@/stores/userStore.ts";
+import {useUserStore} from "@/stores/userStore.ts";
 import StatsEmbed from "@/components/lists/StatsEmbed.vue";
 
 

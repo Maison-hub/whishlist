@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import {computed, onMounted, ref, watch} from 'vue'
 import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'
-import { useToast } from 'primevue/usetoast'
-import { listService } from '@/api/listService'
-import { WishList } from '@/types/list'
+import {useToast} from 'primevue/usetoast'
+import {listService} from '@/api/listService'
+import {WishList} from '@/types/list'
 import CoverImagesProvider from '@/utils/CoverImagesProvider'
-import { on } from 'events'
 import SelectCoverForm from './SelectCoverForm.vue'
 
 const props = defineProps<{

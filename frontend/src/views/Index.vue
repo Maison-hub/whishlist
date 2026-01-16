@@ -1,10 +1,9 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import {onBeforeUnmount, onMounted, ref} from 'vue';
 import Rating from 'primevue/rating';
-import { createSnow, showSnow, destroySnow } from '../utils/pure-snow.js';
-import AuthLayout from '../layouts/AuthLayout.vue';
+import {createSnow, destroySnow, showSnow} from '../utils/pure-snow.js';
 import NavBar from '../components/ui/NavBar.vue';
-import { useRouter } from 'vue-router';
+import {useRouter} from 'vue-router';
 
 const router = useRouter();
 const value = ref(5)

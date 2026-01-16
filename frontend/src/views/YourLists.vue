@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import {ref, onMounted, computed} from 'vue';
+import {computed, onMounted, ref} from 'vue';
 import Button from 'primevue/button';
 import Skeleton from 'primevue/skeleton';
 import AppLayout from '../layouts/AppLayout.vue';
 import ListForm from '@/components/lists/ListForm.vue';
 import listService from '@/api/listService';
-import { WishList } from '@/types/list';
+import {WishList} from '@/types/list';
 import ListCard from '@/components/lists/ListCard.vue';
 import {useUserStore} from "@/stores/userStore.ts";
-import { useToast } from 'primevue/usetoast'
+import {useToast} from 'primevue/usetoast'
 
 
 const owned_lists = ref<WishList[]>([]);

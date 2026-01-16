@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
+import {ref} from 'vue'
 import Button from 'primevue/button'
-import { useToast } from 'primevue/usetoast'
-import { itemService } from '@/api/itemService'
-import { Item } from '@/types/item'
-import type { WishList } from '@/types/list'
-import { Textarea } from 'primevue'
+import {useToast} from 'primevue/usetoast'
+import {itemService} from '@/api/itemService'
+import {Item} from '@/types/item'
+import {Textarea} from 'primevue'
 
 const props = defineProps<{
   visible: boolean,

@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import {onMounted, ref} from "vue";
 import WishList from "../components/wishlist/WishList.vue";
 import AppLayout from "../layouts/AppLayout.vue";
 import listService from "@/api/listService";
-import { useRoute, useRouter } from "vue-router";
-import { useToast } from "primevue/usetoast";
-import { open } from "fs";
+import {useRoute, useRouter} from "vue-router";
+import {useToast} from "primevue/usetoast";
 import ShareForm from "@/components/share/ShareForm.vue";
 import exportService from "@/api/exportService.ts";
-import StatsEmbed from "@/components/lists/StatsEmbed.vue";
 
 const showShareForm = ref(false);
 

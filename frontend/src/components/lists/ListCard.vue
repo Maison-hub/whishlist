@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router';
-import { WishList } from '@/types/list';
+import {useRouter} from 'vue-router';
+import {WishList} from '@/types/list';
+
 const props = defineProps<{
   list: WishList;
   isOwner?: boolean;

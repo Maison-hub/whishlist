@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import AuthLayout from "../layouts/AuthLayout.vue";
 import ProfileForm from "../components/auth/ProfileForm.vue";
-import { onMounted, ref } from "vue";
-import userService, { type PublicUser } from '@/api/userService'
+import {onMounted, ref} from "vue";
+import userService, {type PublicUser} from '@/api/userService'
 
 const user = ref<PublicUser | null>(null);
 

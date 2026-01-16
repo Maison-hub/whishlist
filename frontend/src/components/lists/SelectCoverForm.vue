@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import CoverImagesProvider from '@/utils/CoverImagesProvider';
-import { ref } from 'vue';
+import {ref} from 'vue';
 import InputText from 'primevue/inputtext';
 import Button from 'primevue/button';
 

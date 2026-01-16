@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import {computed, ref, watch} from 'vue'
 import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'
-import { useToast } from 'primevue/usetoast'
-import userService, { type PublicUser } from '@/api/userService'
-import { useUserStore } from '@/stores/userStore'
+import {useToast} from 'primevue/usetoast'
+import userService, {type PublicUser} from '@/api/userService'
+import {useUserStore} from '@/stores/userStore'
 
 const props = defineProps<{
   visible: boolean,
