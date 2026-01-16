@@ -80,28 +80,3 @@ class ItemService:
         sql = f"SELECT * FROM {ItemService.TABLE} WHERE id = %s"
         return execute_single(sql, (item_id,))
     
-    @staticmethod
-    def get_items_as_owner(list_id):
-        """Le propriétaire voit ses cadeaux mais ne sait pas s'ils sont pris"""
-        sql = f"""
-            SELECT id, list_id, price, picture, 0 as is_booked 
-            FROM items 
-            WHERE list_id = %s
-        """
-        return execute_query(sql, (list_id,))
-    
-    @staticmethod
-    def get_items_as_guest(list_id):
-        """Les invités voient qui a pris le cadeau"""
-        sql = f"""
-            SELECT id, list_id, price, picture, is_booked, booked_by_user_id 
-            FROM items 
-            WHERE list_id = %s
-        """
-        return execute_query(sql, (list_id,))
-    
-    @staticmethod
-    def toggle_book_item(item_id, user_id):
-        """Un invité coche ou décoche un cadeau"""
-        sql = "UPDATE items SET is_booked = 1, booked_by_user_id = %s WHERE id = %s"
-        return execute_query(sql, (user_id, item_id))
