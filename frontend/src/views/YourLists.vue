@@ -8,6 +8,7 @@ import listService from '@/api/listService';
 import { WishList } from '@/types/list';
 import ListCard from '@/components/lists/ListCard.vue';
 import {useUserStore} from "@/stores/userStore.ts";
+import { useToast } from 'primevue/usetoast'
 
 
 const owned_lists = ref<WishList[]>([]);
@@ -17,6 +18,7 @@ const showListForm = ref(false);
 const selectedList = ref<WishList | undefined>();
 const showDialog = ref(false)
 const userStore = useUserStore()
+const toast = useToast();
 const showAddListDialog = () => {
     showListForm.value = true;
 };
@@ -48,6 +50,12 @@ const editList = (list: WishList) => {
     selectedList.value = list;
     showListForm.value = true;
 };
+
+async function deleteList(list:WishList){
+  await listService.remove(list.id)
+  toast.add({ severity: 'success', summary: 'Liste supprimée', detail: 'Liste supprimée de vos listes', life: 2500 })
+  await fetchLists();
+}
 
 
 </script>
@@ -94,6 +102,7 @@ const editList = (list: WishList) => {
                         :key="list.id"
                         :list="list"
                         @edit="editList(list)"
+                              @delete="deleteList(list)"
                         :is-owner="true"
                         />
                 </div>
