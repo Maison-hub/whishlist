@@ -2,7 +2,10 @@
 
 Bienvenue dans le projet Wishlist ! Ce projet a pour but de permettre aux utilisateurs de créer et de gérer des listes de souhaits pour diverses occasions, telles que les anniversaires, les fêtes ou les événements spéciaux.
 
---
+# 🎥 Démo
+
+https://github.com/user-attachments/assets/3a46052d-5180-4223-bdc0-52e271fa4699
+
 # Installation de l'environnement et lancer l'application
 
 - Pré-requis (docker)
