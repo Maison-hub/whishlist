@@ -105,7 +105,7 @@ def seed_database():
                 item_entries.append((
                     item["name"],
                     list_id,
-                    f"{item['name']} — idée pour {username.capitalize()}",
+                    f"{item['name']} — Idée pour {username.capitalize()}",
                     item["price"],
                     item["picture"]
                 ))

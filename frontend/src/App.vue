@@ -1,7 +1,7 @@
 <script setup>
 import {useRouter} from "vue-router";
 import axios from "axios";
-import { Toast, ConfirmDialog } from "primevue";
+import {ConfirmDialog, Toast} from "primevue";
 
 const router = useRouter()
 

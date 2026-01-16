@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
+import {ref} from 'vue'
 import Button from 'primevue/button'
-import { useToast } from 'primevue/usetoast'
-import { itemService } from '@/api/itemService'
-import { Item } from '@/types/item'
-import type { WishList } from '@/types/list'
-import { Textarea } from 'primevue'
+import {useToast} from 'primevue/usetoast'
+import {itemService} from '@/api/itemService'
+import {Item} from '@/types/item'
+import {Textarea} from 'primevue'
 
 const props = defineProps<{
   visible: boolean,
@@ -46,7 +45,7 @@ const onSubmit = async () => {
         class="rounded-lg">
 
         <p class="mb-2 font-semibold">
-            En validant ce cadeau, vous indiquez à tous le monde que c'est vous qui allez l'offrire !
+            En validant ce cadeau, vous indiquez à tout le monde que c'est vous qui allez l'offrir !
             L'idée reste visible sur la liste, mais elle est marquée comme déjà prise.
         </p>
         <div class="h-px bg-black/10 w-full my-4"></div>

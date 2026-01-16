@@ -1,10 +1,9 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import {onBeforeUnmount, onMounted, ref} from 'vue';
 import Rating from 'primevue/rating';
-import { createSnow, showSnow, destroySnow } from '../utils/pure-snow.js';
-import AuthLayout from '../layouts/AuthLayout.vue';
+import {createSnow, destroySnow, showSnow} from '../utils/pure-snow.js';
 import NavBar from '../components/ui/NavBar.vue';
-import { useRouter } from 'vue-router';
+import {useRouter} from 'vue-router';
 
 const router = useRouter();
 const value = ref(5)
@@ -31,44 +30,44 @@ onBeforeUnmount(() => {
         <div class="h-screen w-screen absolute" id="snow"></div>
         <div class="w-full flex items-center justify-center pt-8 p-2">
             <div class="bg-linear-to-b from-transparent to-primary-500/20 border border-primary-500 rounded-full py-1 px-2 text-gray-800">
-                🎄 Cristmas special offer 50% off on all premium plans! 🎁
+                🎄 Offre spéciale Noël : 50% de réduction sur tous les plans premium !
             </div>
         </div>
         <div class="flex items-center justify-between h-[calc(100vh-120px)] text-balck">
             <div class="flex-1 px-8 h-full flex flex-col justify-start pt-24">
                 <h1 class="text-8xl! font-bold bg-linear-to-br text-black">
-                    Make a 
+                    Faites un
                     <span class=" text-transparent bg-linear-to-br from-orange-900 to-orange-500 bg-clip-text">
-                        wish 
+                      vœu
                     </span>
                     
-                    share it
+                    Partagez le
                     <span class=" text-transparent bg-linear-to-br from-orange-900 to-orange-500 bg-clip-text">
-                        stylish
+                        avec style
                     </span>
                 </h1>
                 <p class="pt-2 text-xl text-black/80">
-                    Create and share your wishlists with friends and family to make your special occasions unforgettable.
+                  Créez et partagez vos listes de souhaits avec vos amis et votre famille pour rendre vos occasions spéciales inoubliables.
                 </p>
                 <div class="pt-4 flex flex-row gap-4">
                   <router-link to="/lists">
-                    <Button class="w-fit" label="Create list"/>
+                    <Button class="w-fit" label="Créer une liste"/>
                   </router-link>
                   <router-link to="/register">
-                    <Button class="w-fit" label="Create an account" variant="outlined" />
+                    <Button class="w-fit" label="Créer un compte" variant="outlined" />
                   </router-link>
                 </div>
                 <div class="flex flex-row items-center justify-around w-full h-full text-black">
                     <div class="flex flex-col items-center justify-center">
                         <div class="font-bold text-6xl">500+</div>
-                        <div class="text-lg font-semibold">happy users and family</div>
+                        <div class="text-lg font-semibold">Utilisateurs et familles heureuses</div>
                         <div class="scale-125 w-fit">
                             <Rating v-model="value" readonly :stars="5" />
                         </div>
                     </div>
                     <div class="flex flex-col items-center justify-center">
                         <div class="font-bold text-6xl">1300+</div>
-                        <div class="text-lg font-semibold">Gifts Purchased 🎁</div>
+                        <div class="text-lg font-semibold">Cadeaux achetés 🎁</div>
                         <div class=" opacity-0 scale-125 w-fit">
                             <Rating v-model="value" readonly :stars="5" />
                         </div>
@@ -81,7 +80,7 @@ onBeforeUnmount(() => {
                         <div class="bg-surface-700 h-full w-1/3 rounded-b-lg"></div>
                     </div>
                     <div class="p-4">
-                        <h2 class="text-xl font-semibold mb-4">Karl's Birthday Wish List</h2>
+                        <h2 class="text-xl font-semibold mb-4">Liste de souhaits d’anniversaire de Karl</h2>
                         <ul class="list flex flex-col gap-3">
                             <li class="rounded-lg p-1.5 bg-surface-200">
                                 <div class="flex flex-row items-center gap-4">

@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { Item } from "@/types/item.ts";
-import { ref } from 'vue';
+import {Item} from "@/types/item.ts";
+import {ref} from 'vue';
 import itemService from "@/api/itemService";
-import { useToast } from 'primevue/usetoast';
-import { useUserStore } from '@/stores/userStore';
-import { useConfirm } from 'primevue/useconfirm';
-import Checkbox from 'primevue/checkbox';
+import {useToast} from 'primevue/usetoast';
+import {useUserStore} from '@/stores/userStore';
+import {useConfirm} from 'primevue/useconfirm';
 
 interface Props{
   item: Item
@@ -127,7 +126,7 @@ const undoDoneItem = async () => {
           iconPos="right" />
 
         <Button v-else-if="!props.item.isDone"
-          label="je prend ça"
+          label="Je prend ça"
           @click="emits('toggle')"
           variant="outlined" />
       </div>

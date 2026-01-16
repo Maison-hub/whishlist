@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import {ref} from 'vue'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
-import { useRouter } from "vue-router"
-import { useToast } from 'primevue/usetoast'
-import { useUserStore } from '@/stores/userStore'
+import {useRouter} from "vue-router"
+import {useToast} from 'primevue/usetoast'
+import {useUserStore} from '@/stores/userStore'
 
 
 const router = useRouter()

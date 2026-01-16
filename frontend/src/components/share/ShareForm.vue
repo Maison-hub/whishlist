@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import {onMounted, ref} from 'vue'
 import AutoComplete from 'primevue/autocomplete'
 import Button from 'primevue/button'
 import Chip from 'primevue/chip'
-import { useToast } from 'primevue/usetoast'
-import userService, { type PublicUser } from '@/api/userService'
+import {useToast} from 'primevue/usetoast'
+import userService, {type PublicUser} from '@/api/userService'
 
 const props = defineProps<{
 	listId: string

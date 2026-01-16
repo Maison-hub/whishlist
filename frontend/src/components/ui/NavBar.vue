@@ -1,9 +1,9 @@
 <script setup>
 import Button from "primevue/button"
 import Popover from "primevue/popover"
-import { useRouter } from "vue-router"
-import { useUserStore } from "../../stores/userStore"
-import { computed, ref } from "vue"
+import {useRouter} from "vue-router"
+import {useUserStore} from "@/stores/userStore.ts"
+import {computed, ref} from "vue"
 
 const op = ref()
 

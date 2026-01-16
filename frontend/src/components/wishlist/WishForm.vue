@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import {computed, ref, watch} from 'vue'
 import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'
-import { useToast } from 'primevue/usetoast'
-import { itemService } from '@/api/itemService'
-import { Item } from '@/types/item'
-import { WishList } from '@/types/list'
-import { InputGroupAddon, Textarea } from 'primevue'
-import { describe } from 'node:test'
+import {useToast} from 'primevue/usetoast'
+import {itemService} from '@/api/itemService'
+import {Item} from '@/types/item'
+import {InputGroupAddon, Textarea} from 'primevue'
 
 // list?: WishList,
 const props = defineProps<{

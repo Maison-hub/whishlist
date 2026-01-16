@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import {ref, onMounted, computed} from 'vue';
+import {computed, onMounted, ref} from 'vue';
 import Button from 'primevue/button';
 import Skeleton from 'primevue/skeleton';
 import AppLayout from '../layouts/AppLayout.vue';
 import ListForm from '@/components/lists/ListForm.vue';
 import listService from '@/api/listService';
-import { WishList } from '@/types/list';
+import {WishList} from '@/types/list';
 import ListCard from '@/components/lists/ListCard.vue';
 import {useUserStore} from "@/stores/userStore.ts";
+import {useToast} from 'primevue/usetoast'
 
 
 const owned_lists = ref<WishList[]>([]);
@@ -17,6 +18,7 @@ const showListForm = ref(false);
 const selectedList = ref<WishList | undefined>();
 const showDialog = ref(false)
 const userStore = useUserStore()
+const toast = useToast();
 const showAddListDialog = () => {
     showListForm.value = true;
 };
@@ -48,6 +50,12 @@ const editList = (list: WishList) => {
     selectedList.value = list;
     showListForm.value = true;
 };
+
+async function deleteList(list:WishList){
+  await listService.remove(list.id)
+  toast.add({ severity: 'success', summary: 'Liste supprimée', detail: 'Liste supprimée de vos listes', life: 2500 })
+  await fetchLists();
+}
 
 
 </script>
@@ -94,6 +102,7 @@ const editList = (list: WishList) => {
                         :key="list.id"
                         :list="list"
                         @edit="editList(list)"
+                              @delete="deleteList(list)"
                         :is-owner="true"
                         />
                 </div>
@@ -105,7 +114,7 @@ const editList = (list: WishList) => {
             </div>
 
             <div v-else class="empty-state w-full flex flex-col items-center justify-center gap-4 p-6">
-                <p>No lists yet. Create your first one!</p>
+                <p>Pas encore de liste. Créez la première !</p>
                 <Button 
                     icon="pi pi-plus" 
                     label="Créer une liste" 
