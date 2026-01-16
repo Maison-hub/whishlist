@@ -1,4 +1,4 @@
-from app.routes import auth_controller
+from app.routes import auth_controller, list_controller, items_controller, share_controller, user_controller
 from flask import Blueprint
 
 # Health check blueprint
@@ -14,3 +14,7 @@ def health():
 api_bp = Blueprint('api', __name__)
 
 api_bp.register_blueprint(auth_controller.auth_bp)
+api_bp.register_blueprint(list_controller.list_controller)
+api_bp.register_blueprint(items_controller.items_controller)
+api_bp.register_blueprint(share_controller.share_controller)
+api_bp.register_blueprint(user_controller.user_controller)

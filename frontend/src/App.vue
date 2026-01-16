@@ -1,23 +1,45 @@
 <script setup>
-import WishList from "./components/WishList.vue";
 import {useRouter} from "vue-router";
-import {useRoute} from "vue-router";
+import axios from "axios";
+import {ConfirmDialog, Toast} from "primevue";
 
 const router = useRouter()
-const route = useRoute()
 
-function navigateConnexionPage(){
-  router.push('/login');
+async function logout() {
+  try {
+    const me = await axios.get(
+      "http://localhost:5001/auth/me",
+      { withCredentials: true }
+    )
+
+    // Si connecté → déconnexion
+    await axios.post(
+      "http://localhost:5001/auth/logout",
+      {},
+      { withCredentials: true }
+    )
+
+    alert("Vous êtes déconnecté !")
+    router.push("/login")
+
+  } catch (err) {
+    // Si /auth/me renvoie 401 → la personne est déjà déconnectée
+    if (err.response?.status === 401) {
+      alert("Vous êtes déjà déconnecté.")
+      router.push("/login")
+      return
+    }
+
+    alert(err.response?.data?.msg || "Erreur inconnue")
+  }
 }
 
-function navigateInscriptionPage(){
-  router.push('/register');
-}
 </script>
 
 <template>
-  <Button @click="navigateConnexionPage">Connexion</Button>
-  <Button @click="navigateInscriptionPage">Inscription</Button>
+  <!-- <Button @click="logout">Déconnexion</Button> -->
+  <Toast />
+  <ConfirmDialog></ConfirmDialog>
   <RouterView />
 </template>
 
